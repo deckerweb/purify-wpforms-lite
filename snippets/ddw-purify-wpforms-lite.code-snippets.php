@@ -1,34 +1,50 @@
 <?php
-/** Purify WPForms Lite 1.1.0 — David Decker – DECKERWEB. GPL-2.0-or-later. */
-if ( ! defined( 'ABSPATH' )  ) { return; }
-if ( ! class_exists( 'DDW_Purify_WPForms_Lite', false ) ) {
+/** Purify WPForms Lite 1.2.0 — David Decker – DECKERWEB. GPL-2.0-or-later. */
+/** Shared capability-driven cleanup engine. GPL-2.0-or-later. */
+defined( 'ABSPATH' ) || exit;
+if ( ! class_exists( 'DDW_PWFL_Cleanup', false ) ) {
 /** Clean source-audited Lite promotions without changing form data or settings. */
-final class DDW_Purify_WPForms_Lite {
+final class DDW_PWFL_Cleanup {
+    private const VERSION = '1.2.0';
+
     /**
-     * Translate this standalone snippet's two messages without a plugin directory.
-     * @param string $message English message being displayed.
-     * @return string Bundled neutral German text or the original English message.
+     * Return a plugin asset URL; snippet assets are enqueued inline instead.
+     * @param string $path Fixed relative cleanup asset path.
+     * @return string Local plugin asset URL.
      */
+    private static function asset_url( $path ) {
+        return plugins_url( 'assets/' . $path, $GLOBALS['ddw_pwfl_source']['file'] ?? '' );
+    }
+
+    /** @param string $message Fixed English message. @return string Host translation or neutral bundled snippet translation. */
     private static function message( $message ) {
-        $messages = array(
+        if ( ( $GLOBALS['ddw_pwfl_source']['kind'] ?? '' ) === 'plugin' ) {
+            $translated = array(
+                'WPConsent installation through WPForms is blocked by Purify. Manual installation through WordPress remains available.' => __( 'WPConsent installation through WPForms is blocked by Purify. Manual installation through WordPress remains available.', 'purify-wpforms-lite' ),
+                // translators: %s is the platform fee percentage supplied by WPForms.
+                '%s platform fees apply in addition to payment provider fees.' => __( '%s platform fees apply in addition to payment provider fees.', 'purify-wpforms-lite' ),
+            );
+            return $translated[ $message ] ?? $message;
+        }
+        $german = array(
             'WPConsent installation through WPForms is blocked by Purify. Manual installation through WordPress remains available.' => 'Purify blockiert die WPConsent-Installation über WPForms. Die manuelle Installation über WordPress bleibt möglich.',
             '%s platform fees apply in addition to payment provider fees.' => '%s Plattformgebühren fallen zusätzlich zu den Gebühren des Zahlungsanbieters an.',
         );
-        return 0 === strpos( determine_locale(), 'de' ) && isset( $messages[ $message ] ) ? $messages[ $message ] : $message;
+        return 0 === strpos( determine_locale(), 'de' ) && isset( $german[ $message ] ) ? $german[ $message ] : $message;
     }
 
-    private const VERSION = '1.1.0';
-
     /**
-     * Register narrowly scoped admin cleanup for the snippet edition.
+     * Register host translations and narrowly scoped admin cleanup.
      * @return void Registers hooks without changing persisted data.
      */
     public function __construct() {
+        add_action( 'init', array( $this, 'load_translations' ), 0 );
         add_action( 'admin_menu', array( $this, 'remove_submenus' ), 999 );
         add_action( 'admin_bar_menu', array( $this, 'remove_admin_bar_nodes' ), 1300 );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_styles' ), 200 );
         add_filter( 'wpforms_settings_license_output', array( $this, 'license_output' ) );
         add_filter( 'wpforms_settings_tabs', array( $this, 'settings_tabs' ), 100 );
+        add_filter( 'wpforms_overview_table_columns', array( $this, 'overview_columns' ), 1000 );
         add_filter( 'wpforms_overview_row_actions', array( $this, 'form_row_actions' ), 1000 );
         add_filter( 'wpforms_admin_dashboard_widget_pipeline_get_widgets', array( $this, 'dashboard_widgets' ), 1000 );
         add_filter( 'wpforms_tools_views', array( $this, 'tool_views' ), 1000 );
@@ -56,6 +72,16 @@ final class DDW_Purify_WPForms_Lite {
     public function form_row_actions( $actions ) {
         if ( self::supported() && is_array( $actions ) ) { unset( $actions['entries'] ); }
         return $actions;
+    }
+
+    /**
+     * Remove locked Lite metrics after native column preferences were read.
+     * @param array $columns Final overview table columns.
+     * @return array Columns with free views and unknown future columns preserved.
+     */
+    public function overview_columns( $columns ) {
+        if ( self::supported() && is_array( $columns ) ) { unset( $columns['analytics_interactions'], $columns['analytics_conversion'] ); }
+        return $columns;
     }
 
     /**
@@ -157,6 +183,7 @@ final class DDW_Purify_WPForms_Lite {
     public function remove_promotion_callbacks() {
         if ( ! self::supported() || ! is_admin() ) { return; }
         $rules = array(
+            'WPForms\\Admin\\Forms\\Analytics' => array( 'render_feature_tooltip' ),
             'WPForms_Review' => array( 'review_request', 'admin_footer', 'promote_wpforms' ),
             'WPForms_Lite' => array( 'settings_cta' ),
             'WPForms\Admin\FlyoutMenu' => array( 'output' ),
@@ -236,12 +263,12 @@ final class DDW_Purify_WPForms_Lite {
     }
 
     /**
-     * Limit structural cleanup to the source-audited free release.
+     * Apply recognized cleanup rules to Lite without a version whitelist.
      * @return bool Whether the active target is supported Lite rather than Pro.
      */
     public static function supported() {
         return class_exists( 'WPForms_Lite' ) && ! class_exists( 'WPForms_Pro' )
-            && defined( 'WPFORMS_VERSION' ) && in_array( WPFORMS_VERSION, array( '1.9.4.2', '2.0.2.2' ), true );
+            && defined( 'WPFORMS_VERSION' );
     }
 
     /**
@@ -267,6 +294,24 @@ final class DDW_Purify_WPForms_Lite {
             }
         }
         return $tabs;
+    }
+
+    /**
+     * Load custom, update-safe translations before the bundled catalog.
+     * @return void Registers this host's locale resources on init.
+     */
+    public function load_translations() {
+        if ( ( $GLOBALS['ddw_pwfl_source']['kind'] ?? '' ) !== 'plugin' ) { return; }
+        $domain = 'purify-wpforms-lite';
+        $locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
+        $custom = trailingslashit( WP_LANG_DIR ) . $domain . '/' . $domain . '-' . $locale . '.mo';
+        $bundled = dirname( $GLOBALS['ddw_pwfl_source']['file'] ) . '/languages/' . $domain . '-' . $locale . '.mo';
+        if ( is_readable( $custom ) ) {
+            load_textdomain( $domain, $custom, $locale );
+        } elseif ( is_readable( $bundled ) ) {
+            load_textdomain( $domain, $bundled, $locale );
+        }
+        load_plugin_textdomain( $domain, false, dirname( plugin_basename( $GLOBALS['ddw_pwfl_source']['file'] ) ) . '/languages' );
     }
 
     /**
@@ -305,9 +350,61 @@ final class DDW_Purify_WPForms_Lite {
         if ( ! self::supported() ) { return; }
         $screen = get_current_screen();
         if ( ! $screen || ( false === strpos( $screen->id, 'wpforms' ) && 'plugins' !== $screen->base ) ) { return; }
-        wp_register_style( 'pwfl-cleanup', false, array(), self::VERSION );
-        wp_enqueue_style( 'pwfl-cleanup' );
-        wp_add_inline_style( 'pwfl-cleanup', '/* Only source-audited promotion markers; never blanket-hide notices or settings. */
+        if ( isset( $GLOBALS['ddw_pwfl_source']['assets'] ) ) {
+            wp_register_style( 'pwfl-cleanup', false, array(), self::VERSION );
+            wp_enqueue_style( 'pwfl-cleanup' );
+            wp_add_inline_style( 'pwfl-cleanup', $GLOBALS['ddw_pwfl_source']['assets']['css'] );
+        } else {
+            wp_enqueue_style( 'pwfl-cleanup', self::asset_url( 'css/cleanup.css' ), array(), self::VERSION );
+        }
+        if ( false !== strpos( $screen->id, 'wpforms' ) ) {
+            if ( isset( $GLOBALS['ddw_pwfl_source']['assets'] ) ) {
+                wp_register_script( 'pwfl-cleanup', false, array(), self::VERSION, true );
+                wp_enqueue_script( 'pwfl-cleanup' );
+                wp_add_inline_script( 'pwfl-cleanup', $GLOBALS['ddw_pwfl_source']['assets']['js'] );
+            } else {
+                wp_enqueue_script( 'pwfl-cleanup', self::asset_url( 'js/cleanup.js' ), array(), self::VERSION, true );
+            }
+            // translators: %s is the platform fee percentage supplied by WPForms.
+            $fee_message = self::message( '%s platform fees apply in addition to payment provider fees.' );
+            wp_localize_script( 'pwfl-cleanup', 'pwflCleanup', array( 'fees' => $fee_message ) );
+        }
+    }
+}
+
+}
+
+if ( ! function_exists( 'ddw_pwfl_register_cleanup' ) ) {
+    /**
+     * Select one cleanup owner without duplicating hooks across plugin and snippets.
+     * @param array $source Fixed host identity and optional embedded assets.
+     * @return void Selects the plugin before a snippet and initializes the shared core once.
+     */
+    function ddw_pwfl_register_cleanup( array $source ): void {
+        $GLOBALS['ddw_pwfl_source_count'] = 1 + (int) ( $GLOBALS['ddw_pwfl_source_count'] ?? 0 );
+        if ( ! isset( $GLOBALS['ddw_pwfl_source'] ) || 'plugin' === $source['kind'] ) { $GLOBALS['ddw_pwfl_source'] = $source; }
+        if ( ! isset( $GLOBALS['ddw_pwfl_cleanup'] ) ) {
+            // Remove only this product's obsolete legacy cleanup callbacks, never foreign hooks.
+            if ( class_exists( 'DDW_Purify_WPForms_Lite', false ) ) {
+                foreach ( $GLOBALS['wp_filter'] as $tag => $hook ) {
+                    if ( ! $hook instanceof WP_Hook ) { continue; }
+                    foreach ( $hook->callbacks as $priority => $callbacks ) {
+                        foreach ( $callbacks as $callback ) {
+                            $cb = $callback['function'];
+                            if ( is_array( $cb ) && is_object( $cb[0] ) && 'DDW_Purify_WPForms_Lite' === get_class( $cb[0] ) ) { remove_filter( $tag, $cb, $priority ); }
+                        }
+                    }
+                }
+            }
+            $GLOBALS['ddw_pwfl_cleanup'] = new DDW_PWFL_Cleanup();
+        }
+    }
+}
+
+// Keep the established class identity and prevent later legacy snippets from registering twice.
+if ( ! class_exists( 'DDW_Purify_WPForms_Lite', false ) ) { class_alias( 'DDW_PWFL_Cleanup', 'DDW_Purify_WPForms_Lite' ); }
+
+ddw_pwfl_register_cleanup( array( 'kind' => 'snippet', 'assets' => array( 'css' => '/* Only source-audited promotion markers; never blanket-hide notices or settings. */
 .wpforms-admin-page #wpforms-notice-bar,
 .wpforms-admin-page .settings-lite-cta,
 .wpforms-admin-page #wpforms-setup-templates-list .wpforms-template.pro,
@@ -353,11 +450,7 @@ final class DDW_Purify_WPForms_Lite {
 .wpforms-admin-page .wpforms-dashboard-spam-security-row-or {
     display: none !important;
 }
-' );
-        if ( false !== strpos( $screen->id, 'wpforms' ) ) {
-            wp_register_script( 'pwfl-cleanup', false, array(), self::VERSION, true );
-            wp_enqueue_script( 'pwfl-cleanup' );
-            wp_add_inline_script( 'pwfl-cleanup', '/* Remove named upgrade CTAs while retaining upstream operational fee disclosures. */
+', 'js' => '/* Remove named upgrade CTAs while retaining upstream operational fee disclosures. */
 (function () {
     \'use strict\';
     /**
@@ -396,10 +489,4 @@ final class DDW_Purify_WPForms_Lite {
         }).observe(root, { childList: true, subtree: true });
     });
 }());
-', 'after' );
-            wp_localize_script( 'pwfl-cleanup', 'pwflCleanup', array( 'fees' => self::message( '%s platform fees apply in addition to payment provider fees.' ) ) );
-        }
-    }
-}
-new DDW_Purify_WPForms_Lite();
-}
+' ) ) );

@@ -6,9 +6,9 @@
 
 Entfernt bekannte Werbeelemente aus WPForms Lite und erhält nützliche Funktionen der kostenlosen Version.
 
-Version **1.1.2** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
+Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
-[English](README.md) · [FAQ](docs/FAQ.de.md)
+[English](README.md) · [Website](https://deckerwebplugins.com/de/plugins/purify-wpforms-lite/) · [FAQ](docs/FAQ.de.md)
 
 ## Inhaltsverzeichnis
 
@@ -16,10 +16,11 @@ Version **1.1.2** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
 ## Auf einen Blick
 
-- Geprüfte Bereinigung für WPForms Lite 1.9.4.2 und 2.0.2.2.
-- Erhält kostenlose Felder, Vorlagen, Formular-Import/-Export und verfügbare Zahlungsfunktionen; Lite 2.0.2.2 enthält Stripe, PayPal Commerce und Square.
-- Entfernt Einträge, Einrichtungs-Checkliste, Gutschein-Upsells und Fremdplugin-Werbung aus der Navigation.
-- Plugin-Fassung mit deckerweb-Katalog, GitHub-Updater und lokalem Änderungsverlauf.
+- Erkennt bekannte Werbeelemente ohne WPForms-Versions-Whitelist.
+- Erhält kostenlose Felder, Vorlagen, Formularimport/-export, Sicherungen und verfügbare Stripe-, PayPal-Commerce- und Square-Bedienung.
+- Entfernt Eintrags-/Gutschein-Upsells, Checklisten-Navigation und fremde Pluginwerbung.
+- Optionale lokale Diagnose und ausdrücklich freizugebender, rein lesender Statuszugriff für Assistenten.
+- Plugin und Manager-Importe verwenden denselben Bereinigungskern mit Schutz vor doppelter Aktivierung.
 
 ## Installation
 
@@ -33,7 +34,13 @@ Entfernt bekannte Werbemenüs, den Upgrade-Link in der Toolbar, Pro-Vorlagen und
 
 ## Voraussetzungen und Grenzen
 
-PHP 8.1 ist gegenüber 1.1.0 neu erforderlich. WordPress 6.7 bleibt die Mindestversion. Eingebettet: Library 1.3.0 und Updater 2.4.0. Andere WPForms-Versionen werden vorsichtig ausgelassen. ClassicPress-Kompatibilität ist nicht bestätigt. Banner und Icons verwenden eine eigenständige Formulargrafik.
+PHP 8.1 bleibt erforderlich. WordPress 6.7 bleibt die Mindestversion. Eingebettet: Library 1.3.0 und Updater 2.4.0. Bekannte Lite-Elemente werden ohne Versions-Whitelist erkannt; unbekannte Elemente bleiben erhalten. Abilities 0.1.0 lädt nur ab WP 6.9/PHP 8.2. ClassicPress-Kompatibilität ist nicht bestätigt. Banner und Icons verwenden eine eigenständige Formulargrafik.
+
+## Anleitung und Ansichten
+
+[Schrittweise Anleitung mit Diagnose, Assistentenzugriff und Manager-Importen](docs/USER-GUIDE.de.md)
+
+![Bereinigte Formularübersicht](docs/screenshots/forms-de.png)
 
 ## Häufige Fragen
 
@@ -43,7 +50,7 @@ Nein. Premium-Funktionen bleiben nicht verfügbar. Purify entfernt nur bekannte 
 
 ### Welche Versionen werden unterstützt?
 
-Die Bereinigung arbeitet mit WPForms Lite 1.9.4.2 und 2.0.2.2. Bei unbekannten Versionen, fehlendem WPForms und WPForms Pro pausiert sie. Die Pluginliste erklärt den Status.
+WordPress 6.7 und PHP 8.1 bleiben die Mindestversionen. Die Bereinigung erkennt bekannte Lite-Elemente ohne Versions-Whitelist; unbekannte Elemente bleiben erhalten. Ohne WPForms Lite oder bei aktivem WPForms Pro pausiert die Bereinigung. Das verspricht keine vollständige Bereinigung jeder künftigen Version.
 
 ### Wo sind die Einstellungen?
 
@@ -55,11 +62,11 @@ Formulardaten und WPForms-Einstellungen werden nicht verändert. Benachrichtigun
 
 ### Kann ich ein Snippet verwenden?
 
-Frühere Snippet-Downloads bleiben bei ihren ursprünglichen Releases verfügbar. Dieses Update wird als Plugin-ZIP angeboten; kein doppeltes Snippet gleichzeitig aktivieren.
+Ja. Die passende JSON-Datei in WPCode Lite/Pro, Code Snippets oder FluentSnippets importieren, prüfen und global/überall ausführen lassen. Das Snippet enthält Bereinigung und Installationsschutz, aber keine Library, keinen Updater und keine Abilities. Eine Variante verwenden; doppelte 1.2.0-Kopien teilen einen Kern. WPCode Pro wird nicht separat getestet.
 
 ### Funktioniert Multisite und was passiert bei der Deinstallation?
 
-Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht.
+Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht. Die optionale Assistenten-Lesefreigabe wird je Benutzer und Website gespeichert und bei Deaktivierung/Deinstallation erhalten. Sie kann vor dem Entfernen im Profil widerrufen werden. Diagnoseausgaben werden nicht protokolliert.
 
 ### Welche externen Verbindungen gibt es?
 
@@ -68,6 +75,14 @@ Der Plugin-Updater prüft GitHub über WordPress-Updateabfragen. Der optionale O
 [Vollständige Fragen nach Themen](docs/FAQ.de.md)
 
 ## Änderungsverlauf
+
+### 1.2.0 · 2026-12-25
+
+- **Neu:** Rein lesende Status-Ability mit ausdrücklicher Freigabe je Benutzer und Website sowie lokaler Diagnose im Website-Zustand.
+- **Verbessert:** Erkennt bekannte Lite-Werbung unabhängig von der installierten WPForms-Version und erhält kostenlose Funktionen.
+- **Verbessert:** Gemeinsamer Bereinigungskern und Schutz vor doppelter Aktivierung für Plugin, WPCode, Code Snippets und FluentSnippets.
+- **Verbessert:** Erweiterte zweisprachige Anleitungen, Screenshots sowie Details- und Newsletterlinks.
+- **Sonstiges:** WordPress 6.7 und PHP 8.1 bleiben Mindestversionen; Abilities lädt erst ab WordPress 6.9 und PHP 8.2.
 
 ### 1.1.2 · 2026-11-09
 
@@ -100,6 +115,6 @@ David Decker – DECKERWEB. Purify konzentriert sich auf die kostenlose WPForms-
 
 [Issues](https://github.com/deckerweb/purify-wpforms-lite/issues) · [Security](SECURITY.md)
 
-[Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://eepurl.com/gbAUUn)
+[Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)
 
 Copyright © 2022–2026 David Decker – DECKERWEB. GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).

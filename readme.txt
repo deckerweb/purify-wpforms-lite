@@ -2,9 +2,9 @@
 Contributors: deckerweb
 Tags: forms, wpforms, cleanup, purify
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.2
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,10 +12,11 @@ Remove known promotional elements from WPForms Lite while keeping useful free fe
 
 == Description ==
 
-* Audited cleanup for WPForms Lite 1.9.4.2 and 2.0.2.2.
-* Keeps free fields, templates, form import/export and available payment controls; Lite 2.0.2.2 includes Stripe, PayPal Commerce and Square.
-* Removes entries, setup checklist, coupon upsells and cross-product advertising from navigation.
-* Plugin edition includes the deckerweb catalog, GitHub updater and local changelog.
+* Recognizes known promotional elements without a WPForms version whitelist.
+* Keeps free fields, templates, form import/export, backups and available Stripe, PayPal Commerce and Square controls.
+* Removes entry/coupon upsells, checklist navigation and cross-product advertising.
+* Optional local diagnostics and explicitly enabled, read-only assistant status access.
+* Plugin and manager imports share one cleanup engine with duplicate-activation protection.
 
 == Installation ==
 
@@ -29,7 +30,7 @@ No. Premium features remain unavailable. Purify only removes known promotional e
 
 = Which versions are supported? =
 
-Cleanup runs with WPForms Lite 1.9.4.2 and 2.0.2.2. Unknown versions, missing WPForms and WPForms Pro pause cleanup. The plugin list explains the status.
+WordPress 6.7 and PHP 8.1 remain the minimum. Cleanup recognizes known Lite elements without a version whitelist; unknown elements are left intact. Missing WPForms Lite or active WPForms Pro pauses cleanup. This does not promise complete cleanup of every future version.
 
 = Where are the settings? =
 
@@ -41,11 +42,11 @@ No form data or WPForms settings are changed. Notifications, errors, security no
 
 = Can I use a snippet? =
 
-Earlier snippet downloads remain available with their original releases. This update is supplied as a plugin ZIP; do not activate a duplicate snippet alongside it.
+Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library, updater or Abilities. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested.
 
 = Does it support Multisite and what happens on uninstall? =
 
-Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted.
+Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. The optional assistant read grant is stored per user and site and retained on deactivation/uninstall. Revoke it in your profile before removal if desired. Diagnostic output is not logged.
 
 = What external connections are used? =
 
@@ -54,6 +55,14 @@ The plugin updater checks GitHub through WordPress update checks. Optional Libra
 Full FAQ: https://github.com/deckerweb/purify-wpforms-lite/wiki/FAQ-by-topic
 
 == Changelog ==
+
+= 1.2.0 · 2026-12-25 =
+
+* New: Read-only cleanup-status ability with explicit per-user/site opt-in and local Site Health diagnostics.
+* Improved: Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.
+* Improved: Shared cleanup engine and duplicate-activation protection for plugin and WPCode, Code Snippets and FluentSnippets editions.
+* Improved: Expanded bilingual guides, screenshots, details links and newsletter links.
+* Misc: WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on WordPress 6.9 and PHP 8.2 or newer.
 
 = 1.1.2 · 2026-11-09 =
 

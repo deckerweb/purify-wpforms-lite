@@ -6,3 +6,7 @@
 
 © 2022–2026 David Decker – DECKERWEB.  
 Plugin license / Plugin-Lizenz: [GPL v2 or later / GPL v2 oder höher](https://www.gnu.org/licenses/gpl-2.0.html).
+
+[Website EN](https://deckerwebplugins.com/en/plugins/purify-wpforms-lite/) · [Website DE](https://deckerwebplugins.com/de/plugins/purify-wpforms-lite/)
+
+[Newsletter (English)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en) · [Newsletter (Deutsch)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)

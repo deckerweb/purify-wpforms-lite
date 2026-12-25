@@ -10,7 +10,7 @@ No. Premium features remain unavailable. Purify only removes known promotional e
 
 ### Which versions are supported?
 
-Cleanup runs with WPForms Lite 1.9.4.2 and 2.0.2.2. Unknown versions, missing WPForms and WPForms Pro pause cleanup. The plugin list explains the status.
+WordPress 6.7 and PHP 8.1 remain the minimum. Cleanup recognizes known Lite elements without a version whitelist; unknown elements are left intact. Missing WPForms Lite or active WPForms Pro pauses cleanup. This does not promise complete cleanup of every future version.
 
 ### Where are the settings?
 
@@ -22,13 +22,13 @@ No form data or WPForms settings are changed. Notifications, errors, security no
 
 ### Can I use a snippet?
 
-Earlier snippet downloads remain available with their original releases. This update is supplied as a plugin ZIP; do not activate a duplicate snippet alongside it.
+Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library, updater or Abilities. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested.
 
 ## Technical questions
 
 ### Does it support Multisite and what happens on uninstall?
 
-Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted.
+Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. The optional assistant read grant is stored per user and site and retained on deactivation/uninstall. Revoke it in your profile before removal if desired. Diagnostic output is not logged.
 
 ### What external connections are used?
 

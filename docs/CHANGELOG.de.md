@@ -1,5 +1,13 @@
 # Änderungsverlauf
 
+### 1.2.0 · 2026-12-25
+
+- **Neu:** Rein lesende Status-Ability mit ausdrücklicher Freigabe je Benutzer und Website sowie lokaler Diagnose im Website-Zustand.
+- **Verbessert:** Erkennt bekannte Lite-Werbung unabhängig von der installierten WPForms-Version und erhält kostenlose Funktionen.
+- **Verbessert:** Gemeinsamer Bereinigungskern und Schutz vor doppelter Aktivierung für Plugin, WPCode, Code Snippets und FluentSnippets.
+- **Verbessert:** Erweiterte zweisprachige Anleitungen, Screenshots sowie Details- und Newsletterlinks.
+- **Sonstiges:** WordPress 6.7 und PHP 8.1 bleiben Mindestversionen; Abilities lädt erst ab WordPress 6.9 und PHP 8.2.
+
 ### 1.1.2 · 2026-11-09
 
 - **Behoben:** deckerweb Library auf 1.3.0 und Updater auf 2.4.0 aktualisiert: normale Updates unabhängig vom Katalog, begrenzte Downloads und strengere Paketprüfung.

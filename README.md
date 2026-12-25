@@ -6,9 +6,9 @@
 
 Remove known promotional elements from WPForms Lite while keeping useful free features accessible.
 
-Version **1.1.2** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
+Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
-[Deutsch](README.de.md) · [FAQ](docs/FAQ.en.md)
+[Deutsch](README.de.md) · [Website](https://deckerwebplugins.com/en/plugins/purify-wpforms-lite/) · [FAQ](docs/FAQ.en.md)
 
 ## Contents
 
@@ -16,10 +16,11 @@ Version **1.1.2** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
 ## At a glance
 
-- Audited cleanup for WPForms Lite 1.9.4.2 and 2.0.2.2.
-- Keeps free fields, templates, form import/export and available payment controls; Lite 2.0.2.2 includes Stripe, PayPal Commerce and Square.
-- Removes entries, setup checklist, coupon upsells and cross-product advertising from navigation.
-- Plugin edition includes the deckerweb catalog, GitHub updater and local changelog.
+- Recognizes known promotional elements without a WPForms version whitelist.
+- Keeps free fields, templates, form import/export, backups and available Stripe, PayPal Commerce and Square controls.
+- Removes entry/coupon upsells, checklist navigation and cross-product advertising.
+- Optional local diagnostics and explicitly enabled, read-only assistant status access.
+- Plugin and manager imports share one cleanup engine with duplicate-activation protection.
 
 ## Installation
 
@@ -33,7 +34,13 @@ Removes known promotional menus, the toolbar upgrade link, Pro templates and nam
 
 ## Requirements and limits
 
-PHP 8.1 is newly required compared with 1.1.0. WordPress 6.7 remains the minimum. Embedded components: Library 1.3.0 and Updater 2.4.0. Other WPForms releases are skipped conservatively. ClassicPress compatibility is not verified. Banners and icons use an original form illustration.
+PHP 8.1 remains required. WordPress 6.7 remains the minimum. Embedded components: Library 1.3.0 and Updater 2.4.0. Known Lite elements are recognized without a version whitelist; unknown elements remain intact. Abilities 0.1.0 loads only on WP 6.9/PHP 8.2+. ClassicPress compatibility is not verified. Banners and icons use an original form illustration.
+
+## Guide and screenshots
+
+[Step-by-step guide with diagnostics, assistant access and manager imports](docs/USER-GUIDE.en.md)
+
+![Cleaned form overview](docs/screenshots/forms-en.png)
 
 ## Frequently asked questions
 
@@ -43,7 +50,7 @@ No. Premium features remain unavailable. Purify only removes known promotional e
 
 ### Which versions are supported?
 
-Cleanup runs with WPForms Lite 1.9.4.2 and 2.0.2.2. Unknown versions, missing WPForms and WPForms Pro pause cleanup. The plugin list explains the status.
+WordPress 6.7 and PHP 8.1 remain the minimum. Cleanup recognizes known Lite elements without a version whitelist; unknown elements are left intact. Missing WPForms Lite or active WPForms Pro pauses cleanup. This does not promise complete cleanup of every future version.
 
 ### Where are the settings?
 
@@ -55,11 +62,11 @@ No form data or WPForms settings are changed. Notifications, errors, security no
 
 ### Can I use a snippet?
 
-Earlier snippet downloads remain available with their original releases. This update is supplied as a plugin ZIP; do not activate a duplicate snippet alongside it.
+Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library, updater or Abilities. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested.
 
 ### Does it support Multisite and what happens on uninstall?
 
-Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted.
+Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. The optional assistant read grant is stored per user and site and retained on deactivation/uninstall. Revoke it in your profile before removal if desired. Diagnostic output is not logged.
 
 ### What external connections are used?
 
@@ -68,6 +75,14 @@ The plugin updater checks GitHub through WordPress update checks. Optional Libra
 [Full FAQ by topic](docs/FAQ.en.md)
 
 ## Changelog
+
+### 1.2.0 · 2026-12-25
+
+- **New:** Read-only cleanup-status ability with explicit per-user/site opt-in and local Site Health diagnostics.
+- **Improved:** Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.
+- **Improved:** Shared cleanup engine and duplicate-activation protection for plugin and WPCode, Code Snippets and FluentSnippets editions.
+- **Improved:** Expanded bilingual guides, screenshots, details links and newsletter links.
+- **Misc:** WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on WordPress 6.9 and PHP 8.2 or newer.
 
 ### 1.1.2 · 2026-11-09
 
@@ -100,6 +115,6 @@ David Decker – DECKERWEB. Purify focuses on the free WPForms interface. Distri
 
 [Issues](https://github.com/deckerweb/purify-wpforms-lite/issues) · [Security](SECURITY.md)
 
-[Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://eepurl.com/gbAUUn)
+[Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en)
 
 Copyright © 2022–2026 David Decker – DECKERWEB. GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).

@@ -1,5 +1,13 @@
 # Changelog
 
+### 1.2.0 · 2026-12-25
+
+- **New:** Read-only cleanup-status ability with explicit per-user/site opt-in and local Site Health diagnostics.
+- **Improved:** Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.
+- **Improved:** Shared cleanup engine and duplicate-activation protection for plugin and WPCode, Code Snippets and FluentSnippets editions.
+- **Improved:** Expanded bilingual guides, screenshots, details links and newsletter links.
+- **Misc:** WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on WordPress 6.9 and PHP 8.2 or newer.
+
 ### 1.1.2 · 2026-11-09
 
 - **Fixed:** Updated deckerweb Library to 1.3.0 and Updater to 2.4.0: normal updates are independent of the catalog, with bounded downloads and stricter package checks.

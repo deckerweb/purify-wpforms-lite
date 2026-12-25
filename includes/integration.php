@@ -17,6 +17,7 @@ final class DDW_PWFL_Integration {
         require_once __DIR__ . '/deckerweb-plugin-library/bootstrap.php';
         deckerweb_library_register_v2( $main_file, array(), __DIR__ . '/deckerweb-plugin-library' );
         add_action( 'init', array( __CLASS__, 'updater' ), 5 );
+        add_filter( 'plugins_api', array( __CLASS__, 'information_fallback' ), 30, 3 );
         add_action( 'activate_plugin', array( __CLASS__, 'allow_paused_activation' ), -50, 2 );
         add_action( 'admin_footer', array( __CLASS__, 'history' ) );
         add_action( 'admin_enqueue_scripts', array( __CLASS__, 'history_assets' ) );
@@ -134,6 +135,31 @@ final class DDW_PWFL_Integration {
     }
 
     /**
+     * Keep native Details usable when online release metadata is unavailable.
+     * @param mixed $response Existing native or updater response.
+     * @param string $action Native API operation.
+     * @param object $args Requested plugin identity.
+     * @return mixed Existing information, or local installed-version details without a download offer.
+     */
+    public static function information_fallback( $response, $action, $args ) {
+        if ( ( $response && ! is_wp_error( $response ) ) || 'plugin_information' !== $action || ! is_object( $args ) || 'purify-wpforms-lite' !== ( $args->slug ?? '' ) || ! current_user_can( 'install_plugins' ) ) { return $response; }
+        $language = 0 === strpos( determine_locale(), 'de' ) ? 'de' : 'en';
+        $data = get_file_data( self::$main_file, array( 'version' => 'Version', 'requires' => 'Requires at least', 'requires_php' => 'Requires PHP' ) );
+        require_once __DIR__ . '/deckerweb-changelog-v1.php';
+        $history = require __DIR__ . '/history.php';
+        return (object) array_merge( $data, array(
+            'name' => 'Purify WPForms Lite', 'slug' => 'purify-wpforms-lite', 'author' => 'David Decker – DECKERWEB',
+            'homepage' => 'https://deckerwebplugins.com/' . $language . '/plugins/purify-wpforms-lite/',
+            'sections' => array(
+                'description' => '<p>' . esc_html__( 'Remove promotional elements from WPForms Lite while preserving useful free features.', 'purify-wpforms-lite' ) . '</p><p>' . esc_html__( 'Installed version information. Online release information is currently unavailable.', 'purify-wpforms-lite' ) . '</p>',
+                'changelog' => Deckerweb_Changelog_Renderer_V1::render( $history ),
+            ),
+            'icons' => array( 'svg' => plugins_url( '../assets/icon.svg', __FILE__ ) ),
+            'banners' => array( 'low' => plugins_url( '../assets/banner-772x250-' . $language . '.png', __FILE__ ), 'high' => plugins_url( '../assets/banner-1544x500-' . $language . '.png', __FILE__ ) ),
+        ) );
+    }
+
+    /**
      * Describe a safely paused cleanup in the plugin's existing metadata row.
      * @return string Escaped status label, or empty string for an audited active host.
      */
@@ -144,9 +170,7 @@ final class DDW_PWFL_Integration {
         if ( ! class_exists( 'WPForms_Lite' ) ) {
             return '<span>' . esc_html__( 'Activate WPForms Lite to enable cleanup.', 'purify-wpforms-lite' ) . '</span>';
         }
-        if ( ! DDW_Purify_WPForms_Lite::supported() ) {
-            return '<span>' . esc_html__( 'Cleanup is paused for this unverified WPForms Lite version.', 'purify-wpforms-lite' ) . '</span>';
-        }
+
         return '';
     }
 
@@ -157,8 +181,8 @@ final class DDW_PWFL_Integration {
     public static function history_assets() {
         $screen = get_current_screen();
         if ( ! current_user_can( 'activate_plugins' ) || ! $screen || 'plugins' !== $screen->base ) { return; }
-        wp_enqueue_style( 'pwfl-history', plugins_url( '../assets/css/history.css', __FILE__ ), array(), '1.1.1' );
-        wp_enqueue_script( 'pwfl-history', plugins_url( '../assets/js/history.js', __FILE__ ), array(), '1.1.1', true );
+        wp_enqueue_style( 'pwfl-history', plugins_url( '../assets/css/history.css', __FILE__ ), array(), '1.2.0' );
+        wp_enqueue_script( 'pwfl-history', plugins_url( '../assets/js/history.js', __FILE__ ), array(), '1.2.0', true );
     }
 
     /**
