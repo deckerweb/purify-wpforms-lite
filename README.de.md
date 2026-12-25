@@ -12,7 +12,7 @@ Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
 ## Inhaltsverzeichnis
 
-[Auf einen Blick](#auf-einen-blick) · [Installation](#installation) · [Gezielte Bereinigung](#gezielte-bereinigung) · [Voraussetzungen und Grenzen](#voraussetzungen-und-grenzen) · [Häufige Fragen](#häufige-fragen) · [Änderungsverlauf](#änderungsverlauf) · [Autor und Projekt](#autor-und-projekt) · [Meldungen und Unterstützung](#meldungen-und-unterstützung)
+[Auf einen Blick](#auf-einen-blick) · [Installation](#installation) · [Gezielte Bereinigung](#gezielte-bereinigung) · [Voraussetzungen und Grenzen](#voraussetzungen-und-grenzen) · [Anleitung und Ansichten](#anleitung-und-ansichten) · [Häufige Fragen](#häufige-fragen) · [Änderungsverlauf](#änderungsverlauf) · [Autor und Projekt](#autor-und-projekt) · [Meldungen und Unterstützung](#meldungen-und-unterstützung)
 
 ## Auf einen Blick
 
@@ -117,4 +117,4 @@ David Decker – DECKERWEB. Purify konzentriert sich auf die kostenlose WPForms-
 
 [Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)
 
-Copyright © 2022–2026 David Decker – DECKERWEB. GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).
+Copyright © 2022–2026 David Decker – DECKERWEB. Plugin: GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).

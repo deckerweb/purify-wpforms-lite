@@ -33,7 +33,10 @@ for lang in ['en','de']:
  (r/'wiki'/('Anleitung.md' if de else 'User-guide.md')).write_text(wiki)
  p=r/('README.de.md' if de else 'README.md');s=p.read_text();needle='## '+('Häufige Fragen' if de else 'Frequently asked questions')
  more='## '+('Anleitung und Ansichten' if de else 'Guide and screenshots')+'\n\n['+('Schrittweise Anleitung mit Diagnose, Assistentenzugriff und Manager-Importen' if de else 'Step-by-step guide with diagnostics, assistant access and manager imports')+'](docs/USER-GUIDE.'+lang+'.md)\n\n!['+('Bereinigte Formularübersicht' if de else 'Cleaned form overview')+'](docs/screenshots/forms-'+lang+'.png)\n\n'
- s=s.replace(needle,more+needle,1).replace(' · [FAQ]', ' · [Website](https://deckerwebplugins.com/'+lang+'/plugins/purify-wpforms-lite/) · [FAQ]',1)
+ s=s.replace(needle,more+needle,1)
+ old='[Häufige Fragen](#häufige-fragen)' if de else '[Frequently asked questions](#frequently-asked-questions)'
+ s=s.replace(old,('[Anleitung und Ansichten](#anleitung-und-ansichten) · ' if de else '[Guide and screenshots](#guide-and-screenshots) · ')+old,1)
+ s=s.replace(' · [FAQ]', ' · [Website](https://deckerwebplugins.com/'+lang+'/plugins/purify-wpforms-lite/) · [FAQ]',1)
  p.write_text(s)
 f=r/'wiki/_Footer.md';f.write_text(f.read_text()+'\n[Website EN](https://deckerwebplugins.com/en/plugins/purify-wpforms-lite/) · [Website DE](https://deckerwebplugins.com/de/plugins/purify-wpforms-lite/)\n\n[Newsletter (English)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en) · [Newsletter (Deutsch)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)\n')
 print('Expanded bilingual guides and five screenshot references per language.')

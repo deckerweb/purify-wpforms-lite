@@ -12,7 +12,7 @@ Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 
 ## Contents
 
-[At a glance](#at-a-glance) · [Installation](#installation) · [Targeted cleanup](#targeted-cleanup) · [Requirements and limits](#requirements-and-limits) · [Frequently asked questions](#frequently-asked-questions) · [Changelog](#changelog) · [Author and project](#author-and-project) · [Reporting and support](#reporting-and-support)
+[At a glance](#at-a-glance) · [Installation](#installation) · [Targeted cleanup](#targeted-cleanup) · [Requirements and limits](#requirements-and-limits) · [Guide and screenshots](#guide-and-screenshots) · [Frequently asked questions](#frequently-asked-questions) · [Changelog](#changelog) · [Author and project](#author-and-project) · [Reporting and support](#reporting-and-support)
 
 ## At a glance
 
@@ -117,4 +117,4 @@ David Decker – DECKERWEB. Purify focuses on the free WPForms interface. Distri
 
 [Ko-fi](https://ko-fi.com/deckerweb) · [Buy Me a Coffee](https://buymeacoffee.com/daveshine) · [PayPal](https://paypal.me/deckerweb) · [Newsletter](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en)
 
-Copyright © 2022–2026 David Decker – DECKERWEB. GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).
+Copyright © 2022–2026 David Decker – DECKERWEB. Plugin: GPL-2.0-or-later. [Third-party origins](THIRD-PARTY.md).
