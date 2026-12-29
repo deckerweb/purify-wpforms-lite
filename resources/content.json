@@ -5,7 +5,7 @@
       "Recognizes known promotional elements without a WPForms version whitelist.",
       "Keeps free fields, templates, form import/export, backups and available Stripe, PayPal Commerce and Square controls.",
       "Removes entry/coupon upsells, checklist navigation and cross-product advertising.",
-      "Optional local diagnostics and explicitly enabled, read-only assistant status access.",
+      "Local diagnostics show versions, cleanup availability and duplicate activation.",
       "Plugin and manager imports share one cleanup engine with duplicate-activation protection."
     ],
     "faq": [
@@ -27,11 +27,11 @@
       ],
       [
         "Can I use a snippet?",
-        "Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library, updater or Abilities. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested."
+        "Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library or updater. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested."
       ],
       [
         "Does it support Multisite and what happens on uninstall?",
-        "Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. The optional assistant read grant is stored per user and site and retained on deactivation/uninstall. Revoke it in your profile before removal if desired. Diagnostic output is not logged."
+        "Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. Diagnostic output is not logged."
       ],
       [
         "What external connections are used?",
@@ -45,7 +45,7 @@
         [
           [
             "New",
-            "Read-only cleanup-status ability with explicit per-user/site opt-in and local Site Health diagnostics."
+            "Local Site Health diagnostics for plugin versions, cleanup availability and duplicate activation."
           ],
           [
             "Improved",
@@ -61,7 +61,7 @@
           ],
           [
             "Misc",
-            "WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on WordPress 6.9 and PHP 8.2 or newer."
+            "WordPress 6.7 and PHP 8.1 remain the minimum."
           ]
         ]
       ],
@@ -141,7 +141,7 @@
       "Erkennt bekannte Werbeelemente ohne WPForms-Versions-Whitelist.",
       "Erhält kostenlose Felder, Vorlagen, Formularimport/-export, Sicherungen und verfügbare Stripe-, PayPal-Commerce- und Square-Bedienung.",
       "Entfernt Eintrags-/Gutschein-Upsells, Checklisten-Navigation und fremde Pluginwerbung.",
-      "Optionale lokale Diagnose und ausdrücklich freizugebender, rein lesender Statuszugriff für Assistenten.",
+      "Die lokale Diagnose zeigt Versionen, Verfügbarkeit der Bereinigung und doppelte Aktivierung.",
       "Plugin und Manager-Importe verwenden denselben Bereinigungskern mit Schutz vor doppelter Aktivierung."
     ],
     "faq": [
@@ -163,11 +163,11 @@
       ],
       [
         "Kann ich ein Snippet verwenden?",
-        "Ja. Die passende JSON-Datei in WPCode Lite/Pro, Code Snippets oder FluentSnippets importieren, prüfen und global/überall ausführen lassen. Das Snippet enthält Bereinigung und Installationsschutz, aber keine Library, keinen Updater und keine Abilities. Eine Variante verwenden; doppelte 1.2.0-Kopien teilen einen Kern. WPCode Pro wird nicht separat getestet."
+        "Ja. Die passende JSON-Datei in WPCode Lite/Pro, Code Snippets oder FluentSnippets importieren, prüfen und global/überall ausführen lassen. Das Snippet enthält Bereinigung und Installationsschutz, aber keine Library und keinen Updater. Eine Variante verwenden; doppelte 1.2.0-Kopien teilen einen Kern. WPCode Pro wird nicht separat getestet."
       ],
       [
         "Funktioniert Multisite und was passiert bei der Deinstallation?",
-        "Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht. Die optionale Assistenten-Lesefreigabe wird je Benutzer und Website gespeichert und bei Deaktivierung/Deinstallation erhalten. Sie kann vor dem Entfernen im Profil widerrufen werden. Diagnoseausgaben werden nicht protokolliert."
+        "Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht. Diagnoseausgaben werden nicht protokolliert."
       ],
       [
         "Welche externen Verbindungen gibt es?",
@@ -181,7 +181,7 @@
         [
           [
             "Neu",
-            "Rein lesende Status-Ability mit ausdrücklicher Freigabe je Benutzer und Website sowie lokaler Diagnose im Website-Zustand."
+            "Lokale Diagnose im Website-Zustand für Pluginversionen, Verfügbarkeit der Bereinigung und doppelte Aktivierung."
           ],
           [
             "Verbessert",
@@ -197,7 +197,7 @@
           ],
           [
             "Sonstiges",
-            "WordPress 6.7 und PHP 8.1 bleiben Mindestversionen; Abilities lädt erst ab WordPress 6.9 und PHP 8.2."
+            "WordPress 6.7 und PHP 8.1 bleiben Mindestversionen."
           ]
         ]
       ],

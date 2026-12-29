@@ -19,7 +19,7 @@ Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 - Recognizes known promotional elements without a WPForms version whitelist.
 - Keeps free fields, templates, form import/export, backups and available Stripe, PayPal Commerce and Square controls.
 - Removes entry/coupon upsells, checklist navigation and cross-product advertising.
-- Optional local diagnostics and explicitly enabled, read-only assistant status access.
+- Local diagnostics show versions, cleanup availability and duplicate activation.
 - Plugin and manager imports share one cleanup engine with duplicate-activation protection.
 
 ## Installation
@@ -34,11 +34,11 @@ Removes known promotional menus, the toolbar upgrade link, Pro templates and nam
 
 ## Requirements and limits
 
-PHP 8.1 remains required. WordPress 6.7 remains the minimum. Embedded components: Library 1.3.0 and Updater 2.4.0. Known Lite elements are recognized without a version whitelist; unknown elements remain intact. Abilities 0.1.0 loads only on WP 6.9/PHP 8.2+. ClassicPress compatibility is not verified. Banners and icons use an original form illustration.
+PHP 8.1 remains required. WordPress 6.7 remains the minimum. Embedded components: Library 1.3.0 and Updater 2.4.0. Known Lite elements are recognized without a version whitelist; unknown elements remain intact. ClassicPress compatibility is not verified. Banners and icons use an original form illustration.
 
 ## Guide and screenshots
 
-[Step-by-step guide with diagnostics, assistant access and manager imports](docs/USER-GUIDE.en.md)
+[Step-by-step guide with diagnostics and manager imports](docs/USER-GUIDE.en.md)
 
 ![Cleaned form overview](docs/screenshots/forms-en.png)
 
@@ -62,11 +62,11 @@ No form data or WPForms settings are changed. Notifications, errors, security no
 
 ### Can I use a snippet?
 
-Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library, updater or Abilities. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested.
+Yes. Import the matching JSON into WPCode Lite/Pro, Code Snippets or FluentSnippets; review it and enable global/everywhere execution. The snippet includes cleanup and installation protection, but no Library or updater. Use one edition; duplicate 1.2.0 copies share one engine. WPCode Pro is not separately tested.
 
 ### Does it support Multisite and what happens on uninstall?
 
-Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. The optional assistant read grant is stored per user and site and retained on deactivation/uninstall. Revoke it in your profile before removal if desired. Diagnostic output is not logged.
+Cleanup follows the current website. Network activation is supported. Purify stores no form content or cleanup settings. Deactivation preserves data; uninstall cleans shared temporary Library data only after its final host is removed. Shared settings remain unless the separate Library deletion option was enabled. WPForms data is never deleted. Diagnostic output is not logged.
 
 ### What external connections are used?
 
@@ -78,11 +78,11 @@ The plugin updater checks GitHub through WordPress update checks. Optional Libra
 
 ### 1.2.0 · 2026-12-25
 
-- **New:** Read-only cleanup-status ability with explicit per-user/site opt-in and local Site Health diagnostics.
+- **New:** Local Site Health diagnostics for plugin versions, cleanup availability and duplicate activation.
 - **Improved:** Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.
 - **Improved:** Shared cleanup engine and duplicate-activation protection for plugin and WPCode, Code Snippets and FluentSnippets editions.
 - **Improved:** Expanded bilingual guides, screenshots, details links and newsletter links.
-- **Misc:** WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on WordPress 6.9 and PHP 8.2 or newer.
+- **Misc:** WordPress 6.7 and PHP 8.1 remain the minimum.
 
 ### 1.1.2 · 2026-11-09
 

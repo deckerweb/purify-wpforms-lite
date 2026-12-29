@@ -5,7 +5,7 @@ r=Path(__file__).resolve().parents[1];out=r/'snippets';out.mkdir(exist_ok=True)
 def php_string(s):return "'"+s.replace('\\','\\\\').replace("'","\\'")+"'"
 core=(r/'includes/class-cleanup.php').read_text().removeprefix('<?php\n')
 s='/** Purify WPForms Lite 1.2.0 — David Decker – DECKERWEB. GPL-2.0-or-later. */\n'+core+"\nddw_pwfl_register_cleanup( array( 'kind' => 'snippet', 'assets' => array( 'css' => "+php_string((r/'assets/css/cleanup.css').read_text())+", 'js' => "+php_string((r/'assets/js/cleanup.js').read_text())+" ) ) );\n"
-notes='Purify WPForms Lite 1.2.0. Cleanup only. WordPress 6.7+, PHP 8.1+. Run everywhere, not admin-only: REST installation protection must remain available. No Library, updater or Abilities. Activate one edition. https://github.com/deckerweb/purify-wpforms-lite'
+notes='Purify WPForms Lite 1.2.0. Cleanup only. WordPress 6.7+, PHP 8.1+. Run everywhere, not admin-only: REST installation protection must remain available. No Library or updater. Activate one edition. https://github.com/deckerweb/purify-wpforms-lite'
 base={'name':'DDW Purify WPForms Lite','desc':'<p>'+notes+'</p>','code':s,'tags':['admin','purify','wpforms','cleanup'],'scope':'global','active':False,'priority':10}
 (out/'ddw-purify-wpforms-lite.code-snippets.json').write_text(json.dumps({'generator':'Code Snippets','snippets':[base]},ensure_ascii=False,indent=2)+'\n')
 wp={'title':base['name'],'code':s,'code_type':'php','location':'everywhere','auto_insert':1,'insert_number':1,'use_rules':False,'rules':[],'priority':10,'location_extra':'','shortcode_attributes':[],'tags':base['tags'],'note':notes,'cloud_id':False,'custom_shortcode':''}

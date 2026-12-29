@@ -24,8 +24,8 @@ require_once __DIR__ . '/includes/class-cleanup.php';
 ddw_pwfl_register_cleanup( array( 'kind' => 'plugin', 'file' => __FILE__ ) );
 require_once __DIR__ . '/includes/integration.php';
 DDW_PWFL_Integration::register( __FILE__ );
-require_once __DIR__ . '/includes/assistance.php';
-DDW_PWFL_Assistance::register( __FILE__ );
+require_once __DIR__ . '/includes/diagnostics.php';
+DDW_PWFL_Diagnostics::register();
 add_filter( 'plugin_row_meta', 'ddw_pwfl_pluginrow_meta', 10, 2 );
 
 /**

@@ -19,7 +19,7 @@ Version **1.2.0** · WordPress **6.7+** · PHP **8.1+** · GPL v2 or later
 - Erkennt bekannte Werbeelemente ohne WPForms-Versions-Whitelist.
 - Erhält kostenlose Felder, Vorlagen, Formularimport/-export, Sicherungen und verfügbare Stripe-, PayPal-Commerce- und Square-Bedienung.
 - Entfernt Eintrags-/Gutschein-Upsells, Checklisten-Navigation und fremde Pluginwerbung.
-- Optionale lokale Diagnose und ausdrücklich freizugebender, rein lesender Statuszugriff für Assistenten.
+- Die lokale Diagnose zeigt Versionen, Verfügbarkeit der Bereinigung und doppelte Aktivierung.
 - Plugin und Manager-Importe verwenden denselben Bereinigungskern mit Schutz vor doppelter Aktivierung.
 
 ## Installation
@@ -34,11 +34,11 @@ Entfernt bekannte Werbemenüs, den Upgrade-Link in der Toolbar, Pro-Vorlagen und
 
 ## Voraussetzungen und Grenzen
 
-PHP 8.1 bleibt erforderlich. WordPress 6.7 bleibt die Mindestversion. Eingebettet: Library 1.3.0 und Updater 2.4.0. Bekannte Lite-Elemente werden ohne Versions-Whitelist erkannt; unbekannte Elemente bleiben erhalten. Abilities 0.1.0 lädt nur ab WP 6.9/PHP 8.2. ClassicPress-Kompatibilität ist nicht bestätigt. Banner und Icons verwenden eine eigenständige Formulargrafik.
+PHP 8.1 bleibt erforderlich. WordPress 6.7 bleibt die Mindestversion. Eingebettet: Library 1.3.0 und Updater 2.4.0. Bekannte Lite-Elemente werden ohne Versions-Whitelist erkannt; unbekannte Elemente bleiben erhalten. ClassicPress-Kompatibilität ist nicht bestätigt. Banner und Icons verwenden eine eigenständige Formulargrafik.
 
 ## Anleitung und Ansichten
 
-[Schrittweise Anleitung mit Diagnose, Assistentenzugriff und Manager-Importen](docs/USER-GUIDE.de.md)
+[Schrittweise Anleitung mit Diagnose und Manager-Importen](docs/USER-GUIDE.de.md)
 
 ![Bereinigte Formularübersicht](docs/screenshots/forms-de.png)
 
@@ -62,11 +62,11 @@ Formulardaten und WPForms-Einstellungen werden nicht verändert. Benachrichtigun
 
 ### Kann ich ein Snippet verwenden?
 
-Ja. Die passende JSON-Datei in WPCode Lite/Pro, Code Snippets oder FluentSnippets importieren, prüfen und global/überall ausführen lassen. Das Snippet enthält Bereinigung und Installationsschutz, aber keine Library, keinen Updater und keine Abilities. Eine Variante verwenden; doppelte 1.2.0-Kopien teilen einen Kern. WPCode Pro wird nicht separat getestet.
+Ja. Die passende JSON-Datei in WPCode Lite/Pro, Code Snippets oder FluentSnippets importieren, prüfen und global/überall ausführen lassen. Das Snippet enthält Bereinigung und Installationsschutz, aber keine Library und keinen Updater. Eine Variante verwenden; doppelte 1.2.0-Kopien teilen einen Kern. WPCode Pro wird nicht separat getestet.
 
 ### Funktioniert Multisite und was passiert bei der Deinstallation?
 
-Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht. Die optionale Assistenten-Lesefreigabe wird je Benutzer und Website gespeichert und bei Deaktivierung/Deinstallation erhalten. Sie kann vor dem Entfernen im Profil widerrufen werden. Diagnoseausgaben werden nicht protokolliert.
+Die Bereinigung gilt für die aktuelle Website. Netzwerkaktivierung wird unterstützt. Purify speichert keine Formulardaten oder Bereinigungseinstellungen. Deaktivierung erhält Daten; die Deinstallation bereinigt temporäre Library-Daten erst nach Entfernung ihres letzten Hosts. Gemeinsame Einstellungen bleiben erhalten, sofern die separate Library-Löschoption nicht aktiviert wurde. WPForms-Daten werden niemals gelöscht. Diagnoseausgaben werden nicht protokolliert.
 
 ### Welche externen Verbindungen gibt es?
 
@@ -78,11 +78,11 @@ Der Plugin-Updater prüft GitHub über WordPress-Updateabfragen. Der optionale O
 
 ### 1.2.0 · 2026-12-25
 
-- **Neu:** Rein lesende Status-Ability mit ausdrücklicher Freigabe je Benutzer und Website sowie lokaler Diagnose im Website-Zustand.
+- **Neu:** Lokale Diagnose im Website-Zustand für Pluginversionen, Verfügbarkeit der Bereinigung und doppelte Aktivierung.
 - **Verbessert:** Erkennt bekannte Lite-Werbung unabhängig von der installierten WPForms-Version und erhält kostenlose Funktionen.
 - **Verbessert:** Gemeinsamer Bereinigungskern und Schutz vor doppelter Aktivierung für Plugin, WPCode, Code Snippets und FluentSnippets.
 - **Verbessert:** Erweiterte zweisprachige Anleitungen, Screenshots sowie Details- und Newsletterlinks.
-- **Sonstiges:** WordPress 6.7 und PHP 8.1 bleiben Mindestversionen; Abilities lädt erst ab WordPress 6.9 und PHP 8.2.
+- **Sonstiges:** WordPress 6.7 und PHP 8.1 bleiben Mindestversionen.
 
 ### 1.1.2 · 2026-11-09
 

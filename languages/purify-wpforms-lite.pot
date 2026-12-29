@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Purify WPForms Lite\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:47+0100\n"
+"POT-Creation-Date: 2026-12-29 11:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -220,8 +220,8 @@ msgstr ""
 
 #: includes/history.php:5
 msgid ""
-"Read-only cleanup-status ability with explicit per-user/site opt-in and "
-"local Site Health diagnostics."
+"Local Site Health diagnostics for plugin versions, cleanup availability and "
+"duplicate activation."
 msgstr ""
 
 #: includes/history.php:6 includes/history.php:7 includes/history.php:8
@@ -251,9 +251,7 @@ msgid "Misc"
 msgstr ""
 
 #: includes/history.php:9
-msgid ""
-"WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on "
-"WordPress 6.9 and PHP 8.2 or newer."
+msgid "WordPress 6.7 and PHP 8.1 remain the minimum."
 msgstr ""
 
 #: includes/history.php:10
@@ -337,132 +335,34 @@ msgstr ""
 msgid "Initial public release."
 msgstr ""
 
-#: includes/abilities-translations.php:7
-msgid "Check previous result"
+#: includes/diagnostics.php:31
+msgid "Plugin version"
 msgstr ""
 
-#: includes/abilities-translations.php:8
+#: includes/diagnostics.php:32
+msgid "WPForms version"
+msgstr ""
+
+#: includes/diagnostics.php:33
+msgid "Cleanup active"
+msgstr ""
+
+#: includes/diagnostics.php:34
+msgid "Multiple cleanup editions detected"
+msgstr ""
+
+#: includes/diagnostics.php:39
+msgid "Yes"
+msgstr ""
+
+#: includes/diagnostics.php:39
+msgid "No"
+msgstr ""
+
+#: includes/diagnostics.php:44
 msgid ""
-"Creates a proposal only; does not apply the domain change. Give review_url "
-"to the user for personal review in their signed-in browser. Never open or "
-"submit the confirmation on their behalf. After confirmation call the "
-"matching -apply ability with proposal_id and one stable 32-character "
-"lowercase hexadecimal request_id."
-msgstr ""
-
-#: includes/abilities-translations.php:9
-msgid ""
-"Applies only the exact proposal previously confirmed by the user in their "
-"browser. Keep the same request_id for retries. On uncertain outcome query "
-"the matching -result ability; never create or execute a replacement change "
-"automatically."
-msgstr ""
-
-#: includes/abilities-translations.php:10
-msgid ""
-"Checks a previous application attempt using its original proposal_id and "
-"request_id. Never repeats the domain change. An indeterminate outcome "
-"requires review rather than another application attempt."
-msgstr ""
-
-#: includes/abilities-translations.php:11
-msgid "Too many proposals. Please wait before creating another."
-msgstr ""
-
-#: includes/abilities-translations.php:12
-msgid "This operation is not permitted for the current account and website."
-msgstr ""
-
-#: includes/abilities-translations.php:13
-msgid "The request contains invalid values."
-msgstr ""
-
-#: includes/abilities-translations.php:14
-msgid "The operation could not be completed."
-msgstr ""
-
-#: includes/abilities-translations.php:15
-msgid "The operation returned an invalid result."
-msgstr ""
-
-#: includes/abilities-translations.php:16
-msgid "The proposed change could not be stored."
-msgstr ""
-
-#: includes/abilities-translations.php:17
-msgid "The state changed. Create and review a new proposal."
-msgstr ""
-
-#: includes/abilities-translations.php:18
-msgid "The confirmation is missing, expired or already used."
-msgstr ""
-
-#: includes/abilities-translations.php:19
-msgid ""
-"The outcome is uncertain. Do not repeat the change without checking its "
-"result."
-msgstr ""
-
-#: includes/abilities-translations.php:20
-msgid "Review proposed change"
-msgstr ""
-
-#: includes/abilities-translations.php:21
-msgid ""
-"Review the exact changes below. Confirmation permits this proposal once and "
-"does not execute it."
-msgstr ""
-
-#: includes/abilities-translations.php:22
-msgid "I approve exactly this proposed change."
-msgstr ""
-
-#: includes/abilities-translations.php:23
-msgid "Confirm proposal"
-msgstr ""
-
-#: includes/abilities-translations.php:24
-msgid "Cancel proposal"
-msgstr ""
-
-#: includes/abilities-translations.php:25
-msgid "The proposal is confirmed. It has not been applied."
-msgstr ""
-
-#: includes/abilities-translations.php:26
-msgid "The proposal was cancelled. Nothing was applied."
-msgstr ""
-
-#: includes/abilities-translations.php:27
-msgid "Setting"
-msgstr ""
-
-#: includes/abilities-translations.php:28
-msgid "Before"
-msgstr ""
-
-#: includes/abilities-translations.php:29
-msgid "After"
-msgstr ""
-
-#: includes/abilities-translations.php:30
-msgid "Effects"
-msgstr ""
-
-#: includes/abilities-translations.php:31
-msgid "Please note"
-msgstr ""
-
-#: includes/abilities-translations.php:32
-msgid "Website"
-msgstr ""
-
-#: includes/abilities-translations.php:33
-msgid "Valid until"
-msgstr ""
-
-#: includes/abilities-translations.php:34
-msgid "Apply confirmed change"
+"Local status only. Cleanup recognizes known elements without a version "
+"whitelist; availability does not guarantee every promotion was removed."
 msgstr ""
 
 #: includes/integration.php:70
@@ -507,82 +407,6 @@ msgstr ""
 
 #: includes/integration.php:199
 msgid "Close"
-msgstr ""
-
-#: includes/assistance.php:64
-msgid "Cleanup status"
-msgstr ""
-
-#: includes/assistance.php:65
-msgid ""
-"Read plugin versions and cleanup availability. No form contents, entries or "
-"credentials are returned."
-msgstr ""
-
-#: includes/assistance.php:76
-msgid "Access denied."
-msgstr ""
-
-#: includes/assistance.php:92
-msgid "Plugin version"
-msgstr ""
-
-#: includes/assistance.php:92
-msgid "WPForms version"
-msgstr ""
-
-#: includes/assistance.php:92
-msgid "Cleanup active"
-msgstr ""
-
-#: includes/assistance.php:92
-msgid "Multiple cleanup editions detected"
-msgstr ""
-
-#: includes/assistance.php:92
-msgid "Abilities available"
-msgstr ""
-
-#: includes/assistance.php:93
-msgid "Yes"
-msgstr ""
-
-#: includes/assistance.php:93
-msgid "No"
-msgstr ""
-
-#: includes/assistance.php:94
-msgid "Assistant read access for this user"
-msgstr ""
-
-#: includes/assistance.php:94
-msgid "Enabled"
-msgstr ""
-
-#: includes/assistance.php:94
-msgid "Disabled"
-msgstr ""
-
-#: includes/assistance.php:95
-msgid ""
-"Local status only. Cleanup recognizes known elements without a version "
-"whitelist; availability does not guarantee every promotion was removed."
-msgstr ""
-
-#: includes/assistance.php:102
-msgid "Assistant access"
-msgstr ""
-
-#: includes/assistance.php:102
-msgid "Allow reading cleanup status for my user on this site"
-msgstr ""
-
-#: includes/assistance.php:102
-msgid ""
-"Off by default. Requires WordPress 6.9 and PHP 8.2. Provides versions and "
-"status only; no forms, entries or settings can be read or changed. External "
-"clients still need authenticated access. Existing grants are retained when "
-"Abilities is unavailable."
 msgstr ""
 
 msgid "%1$s of %2$s plugins"

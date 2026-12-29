@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Purify WPForms Lite 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 15:47+0100\n"
-"PO-Revision-Date: 2026-12-25 00:00+0100\n"
+"POT-Creation-Date: 2026-12-29 11:01+0100\n"
+"PO-Revision-Date: 2026-12-29 00:00+0100\n"
 "Last-Translator: David Decker – DECKERWEB\n"
 "Language-Team: German\n"
 "Language: de_DE_formal\n"
@@ -241,11 +241,11 @@ msgstr "Neu"
 
 #: includes/history.php:5
 msgid ""
-"Read-only cleanup-status ability with explicit per-user/site opt-in and "
-"local Site Health diagnostics."
+"Local Site Health diagnostics for plugin versions, cleanup availability and "
+"duplicate activation."
 msgstr ""
-"Rein lesende Status-Ability mit ausdrücklicher Freigabe je Benutzer und "
-"Website sowie lokaler Diagnose im Website-Zustand."
+"Lokale Diagnose im Website-Zustand für Pluginversionen, Verfügbarkeit der "
+"Bereinigung und doppelte Aktivierung."
 
 #: includes/history.php:6 includes/history.php:7 includes/history.php:8
 #: includes/history.php:14 includes/history.php:19 includes/history.php:20
@@ -280,12 +280,8 @@ msgid "Misc"
 msgstr "Sonstiges"
 
 #: includes/history.php:9
-msgid ""
-"WordPress 6.7 and PHP 8.1 remain the minimum; Abilities loads only on "
-"WordPress 6.9 and PHP 8.2 or newer."
-msgstr ""
-"WordPress 6.7 und PHP 8.1 bleiben Mindestversionen; Abilities lädt erst ab "
-"WordPress 6.9 und PHP 8.2."
+msgid "WordPress 6.7 and PHP 8.1 remain the minimum."
+msgstr "WordPress 6.7 und PHP 8.1 bleiben Mindestversionen."
 
 #: includes/history.php:10
 msgid "2026-11-09"
@@ -388,154 +384,37 @@ msgstr "2025-04-05"
 msgid "Initial public release."
 msgstr "Erste öffentliche Veröffentlichung."
 
-#: includes/abilities-translations.php:7
-msgid "Check previous result"
-msgstr "Vorheriges Ergebnis prüfen"
+#: includes/diagnostics.php:31
+msgid "Plugin version"
+msgstr "Pluginversion"
 
-#: includes/abilities-translations.php:8
+#: includes/diagnostics.php:32
+msgid "WPForms version"
+msgstr "WPForms-Version"
+
+#: includes/diagnostics.php:33
+msgid "Cleanup active"
+msgstr "Bereinigung aktiv"
+
+#: includes/diagnostics.php:34
+msgid "Multiple cleanup editions detected"
+msgstr "Mehrere Bereinigungsvarianten erkannt"
+
+#: includes/diagnostics.php:39
+msgid "Yes"
+msgstr "Ja"
+
+#: includes/diagnostics.php:39
+msgid "No"
+msgstr "Nein"
+
+#: includes/diagnostics.php:44
 msgid ""
-"Creates a proposal only; does not apply the domain change. Give review_url "
-"to the user for personal review in their signed-in browser. Never open or "
-"submit the confirmation on their behalf. After confirmation call the "
-"matching -apply ability with proposal_id and one stable 32-character "
-"lowercase hexadecimal request_id."
+"Local status only. Cleanup recognizes known elements without a version "
+"whitelist; availability does not guarantee every promotion was removed."
 msgstr ""
-"Erstellt nur einen Vorschlag und wendet die fachliche Änderung noch nicht "
-"an. Geben Sie review_url zur persönlichen Prüfung im angemeldeten Browser an "
-"den Benutzer weiter. Öffnen oder bestätigen Sie das Formular niemals für "
-"ihn. Rufen Sie nach seiner Bestätigung die zugehörige -apply-Funktion mit "
-"proposal_id und einer gleichbleibenden request_id aus 32 kleinen Hexzeichen "
-"auf."
-
-#: includes/abilities-translations.php:9
-msgid ""
-"Applies only the exact proposal previously confirmed by the user in their "
-"browser. Keep the same request_id for retries. On uncertain outcome query "
-"the matching -result ability; never create or execute a replacement change "
-"automatically."
-msgstr ""
-"Wendet ausschließlich den zuvor im Browser bestätigten Vorschlag an. "
-"Verwenden Sie bei Wiederholungen dieselbe request_id. Fragen Sie bei "
-"unklarem Ausgang die zugehörige -result-Funktion ab; erstellen oder führen "
-"Sie nicht automatisch eine Ersatzänderung aus."
-
-#: includes/abilities-translations.php:10
-msgid ""
-"Checks a previous application attempt using its original proposal_id and "
-"request_id. Never repeats the domain change. An indeterminate outcome "
-"requires review rather than another application attempt."
-msgstr ""
-"Prüft einen bisherigen Anwendungsversuch mit dessen ursprünglicher "
-"proposal_id und request_id. Wiederholt die fachliche Änderung niemals. Ein "
-"unklarer Ausgang erfordert Prüfung statt eines weiteren Anwendungsversuchs."
-
-#: includes/abilities-translations.php:11
-msgid "Too many proposals. Please wait before creating another."
-msgstr ""
-"Zu viele Vorschläge. Bitte warten Sie, bevor Sie einen weiteren erstellen."
-
-#: includes/abilities-translations.php:12
-msgid "This operation is not permitted for the current account and website."
-msgstr ""
-"Dieser Vorgang ist für das aktuelle Konto und diese Website nicht erlaubt."
-
-#: includes/abilities-translations.php:13
-msgid "The request contains invalid values."
-msgstr "Die Anfrage enthält ungültige Werte."
-
-#: includes/abilities-translations.php:14
-msgid "The operation could not be completed."
-msgstr "Der Vorgang konnte nicht abgeschlossen werden."
-
-#: includes/abilities-translations.php:15
-msgid "The operation returned an invalid result."
-msgstr "Der Vorgang hat ein ungültiges Ergebnis zurückgegeben."
-
-#: includes/abilities-translations.php:16
-msgid "The proposed change could not be stored."
-msgstr "Der Änderungsvorschlag konnte nicht gespeichert werden."
-
-#: includes/abilities-translations.php:17
-msgid "The state changed. Create and review a new proposal."
-msgstr ""
-"Der Zustand hat sich geändert. Erstellen Sie einen neuen Vorschlag und "
-"prüfen Sie ihn."
-
-#: includes/abilities-translations.php:18
-msgid "The confirmation is missing, expired or already used."
-msgstr "Die Bestätigung fehlt, ist abgelaufen oder bereits verwendet worden."
-
-#: includes/abilities-translations.php:19
-msgid ""
-"The outcome is uncertain. Do not repeat the change without checking its "
-"result."
-msgstr ""
-"Das Ergebnis ist unklar. Prüfen Sie das Ergebnis, bevor Sie die Änderung "
-"erneut veranlassen."
-
-#: includes/abilities-translations.php:20
-msgid "Review proposed change"
-msgstr "Änderungsvorschlag prüfen"
-
-#: includes/abilities-translations.php:21
-msgid ""
-"Review the exact changes below. Confirmation permits this proposal once and "
-"does not execute it."
-msgstr ""
-"Prüfen Sie die folgenden konkreten Änderungen. Die Bestätigung erlaubt "
-"diesen Vorschlag einmalig und führt ihn noch nicht aus."
-
-#: includes/abilities-translations.php:22
-msgid "I approve exactly this proposed change."
-msgstr "Ich stimme genau dieser vorgeschlagenen Änderung zu."
-
-#: includes/abilities-translations.php:23
-msgid "Confirm proposal"
-msgstr "Vorschlag bestätigen"
-
-#: includes/abilities-translations.php:24
-msgid "Cancel proposal"
-msgstr "Vorschlag verwerfen"
-
-#: includes/abilities-translations.php:25
-msgid "The proposal is confirmed. It has not been applied."
-msgstr "Der Vorschlag ist bestätigt. Er wurde noch nicht angewendet."
-
-#: includes/abilities-translations.php:26
-msgid "The proposal was cancelled. Nothing was applied."
-msgstr "Der Vorschlag wurde verworfen. Es wurde nichts angewendet."
-
-#: includes/abilities-translations.php:27
-msgid "Setting"
-msgstr "Einstellung"
-
-#: includes/abilities-translations.php:28
-msgid "Before"
-msgstr "Bisher"
-
-#: includes/abilities-translations.php:29
-msgid "After"
-msgstr "Danach"
-
-#: includes/abilities-translations.php:30
-msgid "Effects"
-msgstr "Auswirkungen"
-
-#: includes/abilities-translations.php:31
-msgid "Please note"
-msgstr "Bitte beachten"
-
-#: includes/abilities-translations.php:32
-msgid "Website"
-msgstr "Website"
-
-#: includes/abilities-translations.php:33
-msgid "Valid until"
-msgstr "Gültig bis"
-
-#: includes/abilities-translations.php:34
-msgid "Apply confirmed change"
-msgstr "Bestätigte Änderung anwenden"
+"Nur lokaler Status. Die Bereinigung erkennt bekannte Elemente ohne Versions-"
+"Whitelist; ihre Verfügbarkeit garantiert nicht die Entfernung jeder Werbung."
 
 #: includes/integration.php:70
 msgid "Purify WPForms Lite"
@@ -587,92 +466,6 @@ msgstr "Purify WPForms Lite Änderungsverlauf"
 #: includes/integration.php:199
 msgid "Close"
 msgstr "Schließen"
-
-#: includes/assistance.php:64
-msgid "Cleanup status"
-msgstr "Bereinigungsstatus"
-
-#: includes/assistance.php:65
-msgid ""
-"Read plugin versions and cleanup availability. No form contents, entries or "
-"credentials are returned."
-msgstr ""
-"Pluginversionen und Verfügbarkeit der Bereinigung lesen. Es werden keine "
-"Formularinhalte, Einträge oder Zugangsdaten ausgegeben."
-
-#: includes/assistance.php:76
-msgid "Access denied."
-msgstr "Zugriff verweigert."
-
-#: includes/assistance.php:92
-msgid "Plugin version"
-msgstr "Pluginversion"
-
-#: includes/assistance.php:92
-msgid "WPForms version"
-msgstr "WPForms-Version"
-
-#: includes/assistance.php:92
-msgid "Cleanup active"
-msgstr "Bereinigung aktiv"
-
-#: includes/assistance.php:92
-msgid "Multiple cleanup editions detected"
-msgstr "Mehrere Bereinigungsvarianten erkannt"
-
-#: includes/assistance.php:92
-msgid "Abilities available"
-msgstr "Abilities verfügbar"
-
-#: includes/assistance.php:93
-msgid "Yes"
-msgstr "Ja"
-
-#: includes/assistance.php:93
-msgid "No"
-msgstr "Nein"
-
-#: includes/assistance.php:94
-msgid "Assistant read access for this user"
-msgstr "Assistenten-Lesezugriff für diesen Benutzer"
-
-#: includes/assistance.php:94
-msgid "Enabled"
-msgstr "Aktiviert"
-
-#: includes/assistance.php:94
-msgid "Disabled"
-msgstr "Deaktiviert"
-
-#: includes/assistance.php:95
-msgid ""
-"Local status only. Cleanup recognizes known elements without a version "
-"whitelist; availability does not guarantee every promotion was removed."
-msgstr ""
-"Nur lokaler Status. Die Bereinigung erkennt bekannte Elemente ohne Versions-"
-"Whitelist; ihre Verfügbarkeit garantiert nicht die Entfernung jeder Werbung."
-
-#: includes/assistance.php:102
-msgid "Assistant access"
-msgstr "Assistentenzugriff"
-
-#: includes/assistance.php:102
-msgid "Allow reading cleanup status for my user on this site"
-msgstr ""
-"Lesen des Bereinigungsstatus für meinen Benutzer auf dieser Website erlauben"
-
-#: includes/assistance.php:102
-msgid ""
-"Off by default. Requires WordPress 6.9 and PHP 8.2. Provides versions and "
-"status only; no forms, entries or settings can be read or changed. External "
-"clients still need authenticated access. Existing grants are retained when "
-"Abilities is unavailable."
-msgstr ""
-"Standardmäßig aus. Erfordert WordPress 6.9 und PHP 8.2. Liefert nur "
-"Versionen und Status; Formulare, Einträge und Einstellungen können weder "
-"gelesen noch geändert werden. Externe Clients benötigen weiterhin "
-"authentifizierten Zugriff. Bestehende Freigaben bleiben erhalten, wenn "
-"Abilities nicht verfügbar ist."
 
 msgid "%1$s of %2$s plugins"
 msgstr "%1$s von %2$s Plugins"

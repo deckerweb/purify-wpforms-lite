@@ -4,7 +4,7 @@
 
 ## Choose your installation
 
-Use the plugin ZIP for the integrated Library, GitHub updater, local changelog and optional Abilities. Use a manager JSON for cleanup only. Both editions use the same cleanup rules. Keep one edition active; duplicate 1.2.0 copies share a single engine. Disable older snippets before switching.
+Use the plugin ZIP for the integrated Library, GitHub updater, local changelog. Use a manager JSON for cleanup only. Both editions use the same cleanup rules. Keep one edition active; duplicate 1.2.0 copies share a single engine. Disable older snippets before switching.
 
 ## Check the quieter interface
 
@@ -16,11 +16,7 @@ Stripe, PayPal Commerce and Square controls remain where WPForms Lite provides t
 
 ## Read local diagnostics
 
-Open Tools → Site Health → Info → Purify WPForms Lite, or use Diagnostics on the Plugins page. The section reports plugin/WPForms versions, cleanup availability, duplicate editions, Abilities availability and your read grant. It contains no forms, entries, credentials, paths or saved field values. It is not a log or proof that every possible promotion was removed.
-
-## Optional assistant access
-
-On WordPress 6.9+/PHP 8.2+, open Users → Profile → Purify WPForms Lite and explicitly enable read access for your own user on this site, then save the profile. It is off by default. The native ability purify-wpforms-lite/read-status returns the same bounded technical status. Unknown input fields, anonymous users and foreign site targets are rejected. Revoking the checkbox takes effect on subsequent requests. No write abilities or automatic external connections are provided. External REST/MCP clients still require authentication and a compatible configured transport; remote MCP/provider sessions are not certified.
+Open Tools → Site Health → Info → Purify WPForms Lite, or use Diagnostics on the Plugins page. The section reports plugin/WPForms versions, cleanup availability and duplicate editions. It contains no forms, entries, credentials, paths or saved field values. It is not a log or proof that every possible promotion was removed.
 
 ## Install a manager import
 
@@ -28,7 +24,7 @@ WPCode Lite/Pro: Tools → Import, select ddw-purify-wpforms-lite.wpcode-lite.js
 
 ## Pause, update or remove
 
-The plugin remains activatable without WPForms Lite and explains the paused state on the Plugins page. WPForms Pro pauses cleanup. Unknown Lite versions no longer pause all rules: recognized elements are cleaned and unknown elements retained. Deactivation and removal preserve forms, settings and the per-user/site read grant. Revoke the grant in your profile first if desired. Shared Library settings follow its documented deletion choice; installed plugins and WPForms data are preserved.
+The plugin remains activatable without WPForms Lite and explains the paused state on the Plugins page. WPForms Pro pauses cleanup. Unknown Lite versions no longer pause all rules: recognized elements are cleaned and unknown elements retained. Deactivation and removal preserve forms and settings. Shared Library settings follow its documented deletion choice; installed plugins and WPForms data are preserved.
 
 ## Troubleshooting
 

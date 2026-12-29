@@ -8,7 +8,7 @@
       "code_hash": "cc536c2ea523449c69ae2b5a72989dd3",
       "info": {
         "name": "DDW Purify WPForms Lite",
-        "description": "Purify WPForms Lite 1.2.0. Cleanup only. WordPress 6.7+, PHP 8.1+. Run everywhere, not admin-only: REST installation protection must remain available. No Library, updater or Abilities. Activate one edition. https://github.com/deckerweb/purify-wpforms-lite",
+        "description": "Purify WPForms Lite 1.2.0. Cleanup only. WordPress 6.7+, PHP 8.1+. Run everywhere, not admin-only: REST installation protection must remain available. No Library or updater. Activate one edition. https://github.com/deckerweb/purify-wpforms-lite",
         "type": "PHP",
         "status": "draft",
         "run_at": "all",

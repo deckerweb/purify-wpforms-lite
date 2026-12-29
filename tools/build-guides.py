@@ -2,26 +2,70 @@
 from pathlib import Path
 import json
 r=Path(__file__).resolve().parents[1];c=json.loads((r/'resources/content.json').read_text());repo='https://github.com/deckerweb/purify-wpforms-lite'
-sections={
-'en':[
-('Choose your installation','Use the plugin ZIP for the integrated Library, GitHub updater, local changelog and optional Abilities. Use a manager JSON for cleanup only. Both editions use the same cleanup rules. Keep one edition active; duplicate 1.2.0 copies share a single engine. Disable older snippets before switching.'),
-('Check the quieter interface','Open WPForms → All Forms and edit a test form. Free fields, templates, preview and Save remain available. Entries, Coupons, entry import/export/automation and cross-product promotional destinations are omitted where recognized. This does not unlock paid features.'),
-('Payments and important notices','Stripe, PayPal Commerce and Square controls remain where WPForms Lite provides them. Purify does not connect accounts or change provider configuration. Transaction-fee disclosures and connection/security errors stay visible; promotional upgrade clauses are removed selectively.'),
-('Read local diagnostics','Open Tools → Site Health → Info → Purify WPForms Lite, or use Diagnostics on the Plugins page. The section reports plugin/WPForms versions, cleanup availability, duplicate editions, Abilities availability and your read grant. It contains no forms, entries, credentials, paths or saved field values. It is not a log or proof that every possible promotion was removed.'),
-('Optional assistant access','On WordPress 6.9+/PHP 8.2+, open Users → Profile → Purify WPForms Lite and explicitly enable read access for your own user on this site, then save the profile. It is off by default. The native ability purify-wpforms-lite/read-status returns the same bounded technical status. Unknown input fields, anonymous users and foreign site targets are rejected. Revoking the checkbox takes effect on subsequent requests. No write abilities or automatic external connections are provided. External REST/MCP clients still require authentication and a compatible configured transport; remote MCP/provider sessions are not certified.'),
-('Install a manager import','WPCode Lite/Pro: Tools → Import, select ddw-purify-wpforms-lite.wpcode-lite.json. Code Snippets: Import → select ddw-purify-wpforms-lite.code-snippets.json. FluentSnippets: Export/Import → Import → select ddw-purify-wpforms-lite.fluentsnippets.json. Review before activation. Run PHP everywhere/globally, without conditional rules, so REST installation protection is available. Imports start inactive/draft. WPCode Pro is not separately tested.'),
-('Pause, update or remove','The plugin remains activatable without WPForms Lite and explains the paused state on the Plugins page. WPForms Pro pauses cleanup. Unknown Lite versions no longer pause all rules: recognized elements are cleaned and unknown elements retained. Deactivation and removal preserve forms, settings and the per-user/site read grant. Revoke the grant in your profile first if desired. Shared Library settings follow its documented deletion choice; installed plugins and WPForms data are preserved.'),
-('Troubleshooting','If a control looks missing, temporarily deactivate Purify or disable its snippet and compare the same WPForms screen. Report the WPForms/Purify versions, affected screen and relevant local diagnostic values, without entries, credentials or form submissions. New upstream markup can require an updated rule. Do not leave duplicate older snippets active.')],
-'de':[
-('Installationsform wählen','Das Plugin-ZIP enthält Library, GitHub-Updater, lokalen Änderungsverlauf und optionale Abilities. Die Manager-JSONs enthalten nur die Bereinigung. Beide Varianten verwenden dieselben Regeln. Eine Variante aktiv halten; doppelte 1.2.0-Kopien teilen einen Kern. Ältere Snippets vor dem Wechsel deaktivieren.'),
-('Ruhigere Oberfläche prüfen','WPForms → Alle Formulare öffnen und ein Testformular bearbeiten. Kostenlose Felder, Vorlagen, Vorschau und Speichern bleiben verfügbar. Einträge, Gutscheine, Eintragsimport/-export/-automatisierung und fremde Pluginwerbung werden bei Erkennung ausgeblendet. Kostenpflichtige Funktionen werden nicht freigeschaltet.'),
-('Zahlungen und wichtige Hinweise','Stripe-, PayPal-Commerce- und Square-Bedienung bleiben erhalten, soweit WPForms Lite sie anbietet. Purify verbindet keine Konten und verändert keine Anbieter-Konfiguration. Transaktionsgebühren sowie Verbindungs- und Sicherheitshinweise bleiben sichtbar; Upgrade-Werbung wird gezielt entfernt.'),
-('Lokale Diagnose lesen','Werkzeuge → Website-Zustand → Bericht → Purify WPForms Lite öffnen oder Diagnose in der Pluginliste verwenden. Angezeigt werden Plugin-/WPForms-Version, Verfügbarkeit der Bereinigung, doppelte Varianten, Abilities-Verfügbarkeit und die eigene Lesefreigabe. Keine Formulare, Einträge, Zugangsdaten, Pfade oder gespeicherten Feldwerte. Das ist kein Protokoll und kein Nachweis, dass jede mögliche Werbung entfernt wurde.'),
-('Optionaler Assistentenzugriff','Ab WordPress 6.9/PHP 8.2 unter Benutzer → Profil → Purify WPForms Lite den Lesezugriff für den eigenen Benutzer auf dieser Website ausdrücklich erlauben und das Profil speichern. Standardmäßig aus. Die native Ability purify-wpforms-lite/read-status liefert denselben begrenzten technischen Status. Unbekannte Eingabefelder, anonyme Benutzer und fremde Website-Ziele werden abgewiesen. Ein Widerruf wirkt bei folgenden Anfragen. Es gibt keine Schreib-Abilities und keine automatische externe Verbindung. Externe REST-/MCP-Clients benötigen weiterhin Authentifizierung und einen passend eingerichteten Transport; externe MCP-/Anbietersitzungen sind nicht zertifiziert.'),
-('Manager-Import installieren','WPCode Lite/Pro: Werkzeuge → Import, ddw-purify-wpforms-lite.wpcode-lite.json wählen. Code Snippets: Import → ddw-purify-wpforms-lite.code-snippets.json wählen. FluentSnippets: Export/Import → Import → ddw-purify-wpforms-lite.fluentsnippets.json wählen. Vor Aktivierung prüfen. PHP überall/global ohne Bedingungen ausführen lassen, damit der REST-Installationsschutz verfügbar ist. Importe beginnen inaktiv/als Entwurf. WPCode Pro wird nicht separat getestet.'),
-('Pausieren, aktualisieren oder entfernen','Das Plugin bleibt ohne WPForms Lite aktivierbar und erklärt die Pause in der Pluginliste. Mit aktivem WPForms Pro pausiert die Bereinigung. Unbekannte Lite-Versionen stoppen nicht mehr alle Regeln: Bekanntes wird bereinigt, Unbekanntes bleibt erhalten. Deaktivierung und Entfernen erhalten Formulare, Einstellungen und die Lesefreigabe je Benutzer/Website. Diese bei Bedarf vorher im Profil widerrufen. Gemeinsame Library-Einstellungen folgen deren Löschoption; installierte Plugins und WPForms-Daten bleiben erhalten.'),
-('Fehler eingrenzen','Bei vermeintlich fehlender Bedienung Purify oder dessen Snippet vorübergehend deaktivieren und denselben WPForms-Bildschirm vergleichen. Purify-/WPForms-Version, betroffene Ansicht und relevante Diagnosewerte melden, ohne Einträge, Zugangsdaten oder Formularübermittlungen. Neues WPForms-Markup kann eine aktualisierte Regel erfordern. Ältere doppelte Snippets deaktiviert lassen.')]
-}
+sections={'en': [('Choose your installation',
+         'Use the plugin ZIP for the integrated Library, GitHub updater, local changelog. Use a manager JSON for cleanup only. '
+         'Both editions use the same cleanup rules. Keep one edition active; duplicate 1.2.0 copies share a single engine. '
+         'Disable older snippets before switching.'),
+        ('Check the quieter interface',
+         'Open WPForms → All Forms and edit a test form. Free fields, templates, preview and Save remain available. Entries, '
+         'Coupons, entry import/export/automation and cross-product promotional destinations are omitted where recognized. This '
+         'does not unlock paid features.'),
+        ('Payments and important notices',
+         'Stripe, PayPal Commerce and Square controls remain where WPForms Lite provides them. Purify does not connect accounts '
+         'or change provider configuration. Transaction-fee disclosures and connection/security errors stay visible; promotional '
+         'upgrade clauses are removed selectively.'),
+        ('Read local diagnostics',
+         'Open Tools → Site Health → Info → Purify WPForms Lite, or use Diagnostics on the Plugins page. The section reports '
+         'plugin/WPForms versions, cleanup availability and duplicate editions. It contains no forms, entries, credentials, paths '
+         'or saved field values. It is not a log or proof that every possible promotion was removed.'),
+        ('Install a manager import',
+         'WPCode Lite/Pro: Tools → Import, select ddw-purify-wpforms-lite.wpcode-lite.json. Code Snippets: Import → select '
+         'ddw-purify-wpforms-lite.code-snippets.json. FluentSnippets: Export/Import → Import → select '
+         'ddw-purify-wpforms-lite.fluentsnippets.json. Review before activation. Run PHP everywhere/globally, without '
+         'conditional rules, so REST installation protection is available. Imports start inactive/draft. WPCode Pro is not '
+         'separately tested.'),
+        ('Pause, update or remove',
+         'The plugin remains activatable without WPForms Lite and explains the paused state on the Plugins page. WPForms Pro '
+         'pauses cleanup. Unknown Lite versions no longer pause all rules: recognized elements are cleaned and unknown elements '
+         'retained. Deactivation and removal preserve forms and settings. Shared Library settings follow its documented deletion '
+         'choice; installed plugins and WPForms data are preserved.'),
+        ('Troubleshooting',
+         'If a control looks missing, temporarily deactivate Purify or disable its snippet and compare the same WPForms screen. '
+         'Report the WPForms/Purify versions, affected screen and relevant local diagnostic values, without entries, credentials '
+         'or form submissions. New upstream markup can require an updated rule. Do not leave duplicate older snippets active.')],
+ 'de': [('Installationsform wählen',
+         'Das Plugin-ZIP enthält Library, GitHub-Updater, lokalen Änderungsverlauf. Die Manager-JSONs enthalten nur die '
+         'Bereinigung. Beide Varianten verwenden dieselben Regeln. Eine Variante aktiv halten; doppelte 1.2.0-Kopien teilen '
+         'einen Kern. Ältere Snippets vor dem Wechsel deaktivieren.'),
+        ('Ruhigere Oberfläche prüfen',
+         'WPForms → Alle Formulare öffnen und ein Testformular bearbeiten. Kostenlose Felder, Vorlagen, Vorschau und Speichern '
+         'bleiben verfügbar. Einträge, Gutscheine, Eintragsimport/-export/-automatisierung und fremde Pluginwerbung werden bei '
+         'Erkennung ausgeblendet. Kostenpflichtige Funktionen werden nicht freigeschaltet.'),
+        ('Zahlungen und wichtige Hinweise',
+         'Stripe-, PayPal-Commerce- und Square-Bedienung bleiben erhalten, soweit WPForms Lite sie anbietet. Purify verbindet '
+         'keine Konten und verändert keine Anbieter-Konfiguration. Transaktionsgebühren sowie Verbindungs- und '
+         'Sicherheitshinweise bleiben sichtbar; Upgrade-Werbung wird gezielt entfernt.'),
+        ('Lokale Diagnose lesen',
+         'Werkzeuge → Website-Zustand → Bericht → Purify WPForms Lite öffnen oder Diagnose in der Pluginliste verwenden. '
+         'Angezeigt werden Plugin-/WPForms-Version, Verfügbarkeit der Bereinigung und doppelte Varianten. Keine Formulare, '
+         'Einträge, Zugangsdaten, Pfade oder gespeicherten Feldwerte. Das ist kein Protokoll und kein Nachweis, dass jede '
+         'mögliche Werbung entfernt wurde.'),
+        ('Manager-Import installieren',
+         'WPCode Lite/Pro: Werkzeuge → Import, ddw-purify-wpforms-lite.wpcode-lite.json wählen. Code Snippets: Import → '
+         'ddw-purify-wpforms-lite.code-snippets.json wählen. FluentSnippets: Export/Import → Import → '
+         'ddw-purify-wpforms-lite.fluentsnippets.json wählen. Vor Aktivierung prüfen. PHP überall/global ohne Bedingungen '
+         'ausführen lassen, damit der REST-Installationsschutz verfügbar ist. Importe beginnen inaktiv/als Entwurf. WPCode Pro '
+         'wird nicht separat getestet.'),
+        ('Pausieren, aktualisieren oder entfernen',
+         'Das Plugin bleibt ohne WPForms Lite aktivierbar und erklärt die Pause in der Pluginliste. Mit aktivem WPForms Pro '
+         'pausiert die Bereinigung. Unbekannte Lite-Versionen stoppen nicht mehr alle Regeln: Bekanntes wird bereinigt, '
+         'Unbekanntes bleibt erhalten. Deaktivierung und Entfernen erhalten Formulare, Einstellungen. Gemeinsame '
+         'Library-Einstellungen folgen deren Löschoption; installierte Plugins und WPForms-Daten bleiben erhalten.'),
+        ('Fehler eingrenzen',
+         'Bei vermeintlich fehlender Bedienung Purify oder dessen Snippet vorübergehend deaktivieren und denselben '
+         'WPForms-Bildschirm vergleichen. Purify-/WPForms-Version, betroffene Ansicht und relevante Diagnosewerte melden, ohne '
+         'Einträge, Zugangsdaten oder Formularübermittlungen. Neues WPForms-Markup kann eine aktualisierte Regel erfordern. '
+         'Ältere doppelte Snippets deaktiviert lassen.')]}
 images=[('forms','All Forms / Alle Formulare'),('builder','Free form fields / Kostenlose Formularfelder'),('payments','Payment controls / Zahlungsbedienung'),('tools','Form import / Formularimport'),('diagnostics','Local diagnostics / Lokale Diagnose')]
 for lang in ['en','de']:
  de=lang=='de';title='Anleitung' if de else 'User guide';other='USER-GUIDE.en.md' if de else 'USER-GUIDE.de.md'
@@ -32,7 +76,7 @@ for lang in ['en','de']:
  wiki=text.replace('(USER-GUIDE.en.md)','(User-guide)').replace('(USER-GUIDE.de.md)','(Anleitung)').replace('(screenshots/','('+repo+'/raw/main/docs/screenshots/')
  (r/'wiki'/('Anleitung.md' if de else 'User-guide.md')).write_text(wiki)
  p=r/('README.de.md' if de else 'README.md');s=p.read_text();needle='## '+('Häufige Fragen' if de else 'Frequently asked questions')
- more='## '+('Anleitung und Ansichten' if de else 'Guide and screenshots')+'\n\n['+('Schrittweise Anleitung mit Diagnose, Assistentenzugriff und Manager-Importen' if de else 'Step-by-step guide with diagnostics, assistant access and manager imports')+'](docs/USER-GUIDE.'+lang+'.md)\n\n!['+('Bereinigte Formularübersicht' if de else 'Cleaned form overview')+'](docs/screenshots/forms-'+lang+'.png)\n\n'
+ more='## '+('Anleitung und Ansichten' if de else 'Guide and screenshots')+'\n\n['+('Schrittweise Anleitung mit Diagnose und Manager-Importen' if de else 'Step-by-step guide with diagnostics and manager imports')+'](docs/USER-GUIDE.'+lang+'.md)\n\n!['+('Bereinigte Formularübersicht' if de else 'Cleaned form overview')+'](docs/screenshots/forms-'+lang+'.png)\n\n'
  s=s.replace(needle,more+needle,1)
  old='[Häufige Fragen](#häufige-fragen)' if de else '[Frequently asked questions](#frequently-asked-questions)'
  s=s.replace(old,('[Anleitung und Ansichten](#anleitung-und-ansichten) · ' if de else '[Guide and screenshots](#guide-and-screenshots) · ')+old,1)

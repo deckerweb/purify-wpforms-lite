@@ -4,7 +4,7 @@
 
 ## Installationsform wählen
 
-Das Plugin-ZIP enthält Library, GitHub-Updater, lokalen Änderungsverlauf und optionale Abilities. Die Manager-JSONs enthalten nur die Bereinigung. Beide Varianten verwenden dieselben Regeln. Eine Variante aktiv halten; doppelte 1.2.0-Kopien teilen einen Kern. Ältere Snippets vor dem Wechsel deaktivieren.
+Das Plugin-ZIP enthält Library, GitHub-Updater, lokalen Änderungsverlauf. Die Manager-JSONs enthalten nur die Bereinigung. Beide Varianten verwenden dieselben Regeln. Eine Variante aktiv halten; doppelte 1.2.0-Kopien teilen einen Kern. Ältere Snippets vor dem Wechsel deaktivieren.
 
 ## Ruhigere Oberfläche prüfen
 
@@ -16,11 +16,7 @@ Stripe-, PayPal-Commerce- und Square-Bedienung bleiben erhalten, soweit WPForms 
 
 ## Lokale Diagnose lesen
 
-Werkzeuge → Website-Zustand → Bericht → Purify WPForms Lite öffnen oder Diagnose in der Pluginliste verwenden. Angezeigt werden Plugin-/WPForms-Version, Verfügbarkeit der Bereinigung, doppelte Varianten, Abilities-Verfügbarkeit und die eigene Lesefreigabe. Keine Formulare, Einträge, Zugangsdaten, Pfade oder gespeicherten Feldwerte. Das ist kein Protokoll und kein Nachweis, dass jede mögliche Werbung entfernt wurde.
-
-## Optionaler Assistentenzugriff
-
-Ab WordPress 6.9/PHP 8.2 unter Benutzer → Profil → Purify WPForms Lite den Lesezugriff für den eigenen Benutzer auf dieser Website ausdrücklich erlauben und das Profil speichern. Standardmäßig aus. Die native Ability purify-wpforms-lite/read-status liefert denselben begrenzten technischen Status. Unbekannte Eingabefelder, anonyme Benutzer und fremde Website-Ziele werden abgewiesen. Ein Widerruf wirkt bei folgenden Anfragen. Es gibt keine Schreib-Abilities und keine automatische externe Verbindung. Externe REST-/MCP-Clients benötigen weiterhin Authentifizierung und einen passend eingerichteten Transport; externe MCP-/Anbietersitzungen sind nicht zertifiziert.
+Werkzeuge → Website-Zustand → Bericht → Purify WPForms Lite öffnen oder Diagnose in der Pluginliste verwenden. Angezeigt werden Plugin-/WPForms-Version, Verfügbarkeit der Bereinigung und doppelte Varianten. Keine Formulare, Einträge, Zugangsdaten, Pfade oder gespeicherten Feldwerte. Das ist kein Protokoll und kein Nachweis, dass jede mögliche Werbung entfernt wurde.
 
 ## Manager-Import installieren
 
@@ -28,7 +24,7 @@ WPCode Lite/Pro: Werkzeuge → Import, ddw-purify-wpforms-lite.wpcode-lite.json 
 
 ## Pausieren, aktualisieren oder entfernen
 
-Das Plugin bleibt ohne WPForms Lite aktivierbar und erklärt die Pause in der Pluginliste. Mit aktivem WPForms Pro pausiert die Bereinigung. Unbekannte Lite-Versionen stoppen nicht mehr alle Regeln: Bekanntes wird bereinigt, Unbekanntes bleibt erhalten. Deaktivierung und Entfernen erhalten Formulare, Einstellungen und die Lesefreigabe je Benutzer/Website. Diese bei Bedarf vorher im Profil widerrufen. Gemeinsame Library-Einstellungen folgen deren Löschoption; installierte Plugins und WPForms-Daten bleiben erhalten.
+Das Plugin bleibt ohne WPForms Lite aktivierbar und erklärt die Pause in der Pluginliste. Mit aktivem WPForms Pro pausiert die Bereinigung. Unbekannte Lite-Versionen stoppen nicht mehr alle Regeln: Bekanntes wird bereinigt, Unbekanntes bleibt erhalten. Deaktivierung und Entfernen erhalten Formulare, Einstellungen. Gemeinsame Library-Einstellungen folgen deren Löschoption; installierte Plugins und WPForms-Daten bleiben erhalten.
 
 ## Fehler eingrenzen
 
