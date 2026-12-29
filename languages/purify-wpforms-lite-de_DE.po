@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Purify WPForms Lite 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:01+0100\n"
+"POT-Creation-Date: 2026-12-29 11:21+0100\n"
 "PO-Revision-Date: 2026-12-29 00:00+0100\n"
 "Last-Translator: David Decker – DECKERWEB\n"
 "Language-Team: German\n"
@@ -231,8 +231,8 @@ msgstr ""
 "an."
 
 #: includes/history.php:4
-msgid "2026-12-25"
-msgstr "2026-12-25"
+msgid "2026-12-29"
+msgstr "2026-12-29"
 
 #: includes/history.php:5 includes/history.php:18 includes/history.php:24
 msgid "New"

@@ -1,7 +1,7 @@
 <?php
 /** Localized categorized history generated from the shared content source. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-return "= 1.2.0 · " . __( "2026-12-25", 'purify-wpforms-lite' ) . " =\n" .
+return "= 1.2.0 · " . __( "2026-12-29", 'purify-wpforms-lite' ) . " =\n" .
 '* ' . __( "New", 'purify-wpforms-lite' ) . ': ' . __( "Local Site Health diagnostics for plugin versions, cleanup availability and duplicate activation.", 'purify-wpforms-lite' ) . "\n" .
 '* ' . __( "Improved", 'purify-wpforms-lite' ) . ': ' . __( "Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.", 'purify-wpforms-lite' ) . "\n" .
 '* ' . __( "Improved", 'purify-wpforms-lite' ) . ': ' . __( "Shared cleanup engine and duplicate-activation protection for plugin and WPCode, Code Snippets and FluentSnippets editions.", 'purify-wpforms-lite' ) . "\n" .

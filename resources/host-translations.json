@@ -11,6 +11,6 @@
   "Local status only. Cleanup recognizes known elements without a version whitelist; availability does not guarantee every promotion was removed.": "Nur lokaler Status. Die Bereinigung erkennt bekannte Elemente ohne Versions-Whitelist; ihre Verfügbarkeit garantiert nicht die Entfernung jeder Werbung.",
   "View details": "Details anzeigen",
   "Diagnostics": "Diagnose",
-  "2026-12-25": "2026-12-25",
-  "Installed version information. Online release information is currently unavailable.": "Informationen zur installierten Version. Online-Release-Informationen sind derzeit nicht verfügbar."
+  "Installed version information. Online release information is currently unavailable.": "Informationen zur installierten Version. Online-Release-Informationen sind derzeit nicht verfügbar.",
+  "2026-12-29": "2026-12-29"
 }

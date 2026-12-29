@@ -76,7 +76,7 @@ Der Plugin-Updater prüft GitHub über WordPress-Updateabfragen. Der optionale O
 
 ## Änderungsverlauf
 
-### 1.2.0 · 2026-12-25
+### 1.2.0 · 2026-12-29
 
 - **Neu:** Lokale Diagnose im Website-Zustand für Pluginversionen, Verfügbarkeit der Bereinigung und doppelte Aktivierung.
 - **Verbessert:** Erkennt bekannte Lite-Werbung unabhängig von der installierten WPForms-Version und erhält kostenlose Funktionen.

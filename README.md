@@ -76,7 +76,7 @@ The plugin updater checks GitHub through WordPress update checks. Optional Libra
 
 ## Changelog
 
-### 1.2.0 · 2026-12-25
+### 1.2.0 · 2026-12-29
 
 - **New:** Local Site Health diagnostics for plugin versions, cleanup availability and duplicate activation.
 - **Improved:** Recognizes known Lite promotions independently of the installed WPForms version while preserving free functionality.

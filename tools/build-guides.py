@@ -82,5 +82,5 @@ for lang in ['en','de']:
  s=s.replace(old,('[Anleitung und Ansichten](#anleitung-und-ansichten) · ' if de else '[Guide and screenshots](#guide-and-screenshots) · ')+old,1)
  s=s.replace(' · [FAQ]', ' · [Website](https://deckerwebplugins.com/'+lang+'/plugins/purify-wpforms-lite/) · [FAQ]',1)
  p.write_text(s)
-f=r/'wiki/_Footer.md';f.write_text(f.read_text()+'\n[Website EN](https://deckerwebplugins.com/en/plugins/purify-wpforms-lite/) · [Website DE](https://deckerwebplugins.com/de/plugins/purify-wpforms-lite/)\n\n[Newsletter (English)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en) · [Newsletter (Deutsch)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)\n')
+f=r/'wiki/_Footer.md';f.write_text(f.read_text().replace('© 2022–2026', '[Website EN](https://deckerwebplugins.com/en/plugins/purify-wpforms-lite/) · [Website DE](https://deckerwebplugins.com/de/plugins/purify-wpforms-lite/)\n\n[Newsletter (English)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=en) · [Newsletter (Deutsch)](https://deckerwebplugins.com/newsletter/?source=purify-wpforms-lite&platform=github&lang=de)\n\n© 2022–2026',1))
 print('Expanded bilingual guides and five screenshot references per language.')
